@@ -5,7 +5,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('auth.login');
 });
-
+Route::get('/tccs', function(){
+    return view('tccs');
+});
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),

@@ -64,4 +64,33 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function tccs()
+    {
+        return $this->hasMany(Tcc::class);
+    }
+
+    private function aluno()
+    {
+        return $this->belongsTo(Aluno::class, 'aluno_id');
+    }
+    private function orientador()
+    {
+        return $this->belongsTo(Orientador::class, 'orientador_id');
+    }
+    private function setUserType()
+    {
+        switch ($this->tipo_usuario) {
+            case 'aluno':
+                return $this->aluno();
+            case 'orientador':
+                return $this->orientador();
+            default:
+                return $this;
+        }
+    }
+    public function getUserType()
+    {
+        return $this->setUserType()->first();
+    }
+
 }

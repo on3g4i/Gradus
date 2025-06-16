@@ -1,4 +1,5 @@
-<x-app-layout>
+<x-app-layout title="Tccs">
+
 
     @foreach ($tccs as $item)
         <x-card_sb>

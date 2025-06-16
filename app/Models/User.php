@@ -81,16 +81,18 @@ class User extends Authenticatable
     {
         switch ($this->tipo_usuario) {
             case 'aluno':
-                return $this->aluno();
+                return $this->aluno()->first();
             case 'orientador':
-                return $this->orientador();
+                return $this->orientador()->first();
             default:
                 return $this;
         }
     }
     public function getUserType()
     {
-        return $this->setUserType()->first();
+        $model = is_null($this->setUserType()) ? $this : $this->setUserType();
+        return $model;
+
     }
 
 }

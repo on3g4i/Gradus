@@ -11,4 +11,8 @@ class Aluno extends User
     protected $table = 'aluno';
     protected $fillable = ['registro'];
 
+    public function getUserType()
+    {
+        return 'aluno';
+    }
 }

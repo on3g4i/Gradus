@@ -1,5 +1,5 @@
 @php
-    $is_profile = Route::currentRouteName() != 'profile.show';
+    $sideBar = Route::currentRouteName() != 'profile.show';
 
 @endphp
 @props(['title'=> 'Dashboard'])
@@ -50,7 +50,7 @@
 
         <!-- Page Content -->
         <div id="wrapper">
-            @if ($is_profile)
+            @if ($sideBar)
                 <x-side_bar_sb />
             @endif
 
@@ -59,7 +59,7 @@
                 <main id="content">
                     <div class="container-fluid">
                         @if (isset($title))
-                            <h1 class="h3 mb-0 text-white"> {{ $title }}</h1>
+                            <h1 {{$attributes->class(['h3','mb-0','text-white'])}}> {{ $title }}</h1>
                         @endif
                         {{ $slot }}
                     </div>
@@ -67,7 +67,7 @@
             </div>
 
         </div>
-        @if ($is_profile)
+        @if ($sideBar)
             <!-- Footer -->
             <x-footer_sb />
             <!-- End of Footer -->

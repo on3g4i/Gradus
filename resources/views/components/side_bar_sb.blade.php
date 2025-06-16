@@ -46,16 +46,15 @@
     <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
             aria-expanded="true" aria-controls="collapseUtilities">
-            <i class="fas fa-fw fa-wrench"></i>
-            <span>Utilities</span>
+            <i class="fas fa-fw fa-chart-area"></i>
+            <span>Tcc's</span>
         </a>
         <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
-                <h6 class="collapse-header">Custom Utilities:</h6>
-                <a class="collapse-item" href="utilities-color.html">Colors</a>
-                <a class="collapse-item" href="utilities-border.html">Borders</a>
-                <a class="collapse-item" href="utilities-animation.html">Animations</a>
-                <a class="collapse-item" href="utilities-other.html">Other</a>
+                <a class="collapse-item" href="{{ route( 'tcc.index')}}">Tccs's criados por você</a>
+                <a class="collapse-item" href="">Documentos anexados</a>
+                <a class="collapse-item" href="{{ route('tcc.create')}}">Criar novo Tcc</a>
+                <a class="collapse-item" href="">Editar o tcc</a>
             </div>
         </div>
     </li>
@@ -89,12 +88,6 @@
         </div>
     </li>
 
-    <!-- Nav Item - Charts -->
-    <li class="nav-item">
-        <a class="nav-link" href="tccs">
-            <i class="fas fa-fw fa-chart-area"></i>
-            <span>TCC's</span></a>
-    </li>
 
     <!-- Nav Item - Tables -->
     <li class="nav-item">

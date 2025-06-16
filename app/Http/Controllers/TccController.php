@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Tcc;
 use Auth;
 use Illuminate\Http\Request;
 
@@ -23,7 +24,7 @@ class TccController extends Controller
      */
     public function create()
     {
-        //
+        return view('tcc.create');
     }
 
     /**
@@ -37,7 +38,7 @@ class TccController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Tcc $tcc)
     {
         //
     }
@@ -45,15 +46,15 @@ class TccController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit()
     {
-        //
+        return view('tcc.update');
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Tcc $tcc)
     {
         //
     }
@@ -61,7 +62,7 @@ class TccController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Tcc $tcc)
     {
         //
     }

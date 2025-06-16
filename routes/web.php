@@ -15,5 +15,9 @@ Route::middleware([
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
-    Route::get('/tccs', [TccController::class, 'index']);
+    Route::get('/tccs', [TccController::class, 'index'])->name('tcc.index');
+    Route::get('/tcc/criar', [TccController::class, 'create'])->name('tcc.create');
+    Route::post('/tcc/criar', [TccController::class, 'store'])->name('tcc.store');
+    Route::get('/tcc/editar', [TccController::class, 'edit'])->name('tcc.edit');
+
 });

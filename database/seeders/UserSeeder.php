@@ -33,6 +33,7 @@ class UserSeeder extends Seeder
                     case 'orientador':
                         $usuario = Orientador::factory()->create();
                         $user->orientador_id = $usuario->id;
+                        break;
                 }
                 $user->save();
             }

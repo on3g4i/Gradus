@@ -2,7 +2,7 @@
     $sideBar = Route::currentRouteName() != 'profile.show';
 
 @endphp
-@props(['title'=> 'Dashboard'])
+@props(['title'=> 'Painel de Controle'])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
@@ -58,7 +58,7 @@
             <div id="content-wrapper" class="d-flex flex-column mt-5">
                 <main id="content">
                     <div class="container-fluid">
-                        @if (isset($title))
+                        @if (isset($title) && $sideBar  )
                             <h1 {{$attributes->class(['h3','mb-0','text-white'])}}> {{ $title }}</h1>
                         @endif
                         {{ $slot }}

@@ -3,20 +3,28 @@
 namespace App\Http\Controllers;
 
 use App\Models\Tcc;
+use App\Models\User;
 use Auth;
+use Gate;
 use Illuminate\Http\Request;
 
 class TccController extends Controller
 {
+     
+
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $currentUser = Auth::user()->getUserType();
-        $tccs = $currentUser->tccs()->cursorPaginate();
     
-        return view('tcc.tccs', ['tccs' => $tccs]);
+    private function getCurrentUser()
+    {
+        return Auth::user()->getUser();
+    }
+     public function index()
+    {
+        $tccs = $this->getCurrentUser()->tccs()->cursorPaginate(1);
+    
+        return view('tcc.tccs', ['tccs' => $tccs , 'tipo_usuario'=> $this->getCurrentUser()->getUser()]);
     }
 
     /**
@@ -46,9 +54,10 @@ class TccController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit()
+    public function edit(Tcc $tcc)
     {
-        return view('tcc.update');
+        Gate::authorize('edit-tcc', $tcc);   
+        return view('tcc.update', ['tcc'=> $tcc]);
     }
 
     /**

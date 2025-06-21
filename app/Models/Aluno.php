@@ -11,8 +11,9 @@ class Aluno extends User
     protected $table = 'aluno';
     protected $fillable = ['registro'];
 
-    public function getUserType()
+    public function getUser()
     {
-        return 'aluno';
+        return $this->hasMany(User::class)->first();
     }
+
 }

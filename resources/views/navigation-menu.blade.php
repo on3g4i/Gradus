@@ -52,9 +52,6 @@
                             <x-dropdown-link href="{{ route('tcc.create') }}">
                                 {{ __("Criar novo Tcc") }}
                             </x-dropdown-link>
-                            <x-dropdown-link href="{{ route('tcc.edit') }}">
-                                {{ __("Editar Tcc") }}
-                            </x-dropdown-link>
                         </x-slot>
                     </x-dropdown>
                 </div>

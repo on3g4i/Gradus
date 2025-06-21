@@ -1,27 +1,44 @@
-@props(['aluno' => 'default', 'nome' => 'tcc_default'])
-<div class="flex flex-column">
+@php
+    $user = Auth::user();
+@endphp
+@props(['tcc'])
+
+<div class="flex justify-end gap-3">
     <div class="self-end">
-        <a class="bg-green-400 rounded-md font-semibold text-xs text-white dark:text-gray-800 py-3 px-5"
-            href="{{route('tcc.edit')}}">
+        <a class="bg-green-400 rounded-t-md font-semibold text-xs text-white p-3 block size-fit"
+            href="{{route('tcc.edit', ['tcc' => $tcc])}}">
             <i class="fa fa-pencil " aria-hidden="true"></i>
             Edit
         </a>
     </div>
-    <div class="card border-2 border-left-primary border-bottom-primary shadow h-100 py-2">
+    <div class="self-end">
+        <a class="bg-blue-400 rounded-t-md font-semibold text-xs text-black p-3  block size-fit"
+            href="{{route('tcc.show', ['tcc' => $tcc])}}">
+            <i class="fa fa-eye " aria-hidden="true"></i>
+            Vizualizar
+        </a>
+    </div>
+</div>
+<div class="card border-2 rounded-tr-none border-left-primary border-bottom-primary shadow h-100 py-2">
 
-        <div class="card-body">
-            <div class="row no-gutters align-items-center">
-                <div class="col mr-2">
-                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                        {{$nome}}
-                    </div>
-                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{$aluno}}</div>
+    <div class="card-body">
+        <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+                <div class="text-xs font-weight-bold text-primary uppercase mb-1 ">
+                    {{$user->name}}
                 </div>
-                <div class="col-auto">
+                @if($user->tipo_usuario == 'aluno')
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{$tcc->orientador()->getUser()->name}}</div>
+                @else
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{$tcc->aluno()->getUser()->name}}</div>
 
-                </div>
+                @endif
+            </div>
+            <div class="col-auto">
+
             </div>
         </div>
-
     </div>
+
+</div>
 </div>

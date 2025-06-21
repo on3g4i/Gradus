@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Orientador extends User
 {
     protected $table = 'orientador';
-    
-    public function getUserType()
+
+    public function getUser()
     {
-        return 'orientador';
+        return $this->hasMany(User::class)->first();
     }
 }

@@ -10,21 +10,26 @@ use Illuminate\Http\Request;
 
 class TccController extends Controller
 {
-     
+
+
 
     /**
      * Display a listing of the resource.
      */
-    
-    private function getCurrentUser()
+
+    public function index()
     {
-        return Auth::user()->getUser();
-    }
-     public function index()
-    {
-        $tccs = $this->getCurrentUser()->tccs()->cursorPaginate(1);
-    
-        return view('tcc.tccs', ['tccs' => $tccs , 'tipo_usuario'=> $this->getCurrentUser()->getUser()]);
+        $user = Auth::user();
+
+        if (is_null($user)) {
+            abort(403);
+        } else {
+            $tccs = $user->getUser()->tccs()->cursorPaginate(2);
+            if (Gate::allows('is-admin')) {
+                $tccs = Tcc::all()->cursorPaginate(5);
+            }
+            return view('tcc.tccs', ['tccs' => $tccs]);
+        }
     }
 
     /**
@@ -48,7 +53,8 @@ class TccController extends Controller
      */
     public function show(Tcc $tcc)
     {
-        //
+        Gate::authorize('see-tcc', $tcc);
+        return view('tcc.show', ['tcc' => $tcc]);
     }
 
     /**
@@ -56,8 +62,8 @@ class TccController extends Controller
      */
     public function edit(Tcc $tcc)
     {
-        Gate::authorize('edit-tcc', $tcc);   
-        return view('tcc.update', ['tcc'=> $tcc]);
+        Gate::authorize('see-tcc', $tcc);
+        return view('tcc.update', ['tcc' => $tcc]);
     }
 
     /**

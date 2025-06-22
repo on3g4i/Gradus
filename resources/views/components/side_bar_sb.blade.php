@@ -1,4 +1,4 @@
-<ul class="navbar-nav dark:bg-gray-800 sidebar sidebar-dark accordion" id="accordionSidebar">
+<ul class="navbar-nav dark:bg-gray-800 sidebar sidebar-dark accordion hidden sm:flex md:flex" id="accordionSidebar">
 
     <!-- Sidebar - Brand -->
     <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">

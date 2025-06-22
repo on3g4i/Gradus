@@ -25,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::define('edit-tcc', function (User $user, Tcc $tcc) {
+        Gate::define('see-tcc', function (User $user, Tcc $tcc) {
             switch ($user->tipo_usuario) {
                 case 'admin':
                     return true;
@@ -38,5 +38,10 @@ class AppServiceProvider extends ServiceProvider
             }
 
         });
+        Gate::define('is-admin', function (User $user) {
+
+            return $user->tipo_usuario == 'admin';
+        });
+
     }
 }

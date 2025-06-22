@@ -68,7 +68,7 @@ class User extends Authenticatable
     {
         return $this->hasMany(Tcc::class);
     }
-    
+
     private function aluno()
     {
         return $this->belongsTo(Aluno::class, 'aluno_id');
@@ -85,7 +85,7 @@ class User extends Authenticatable
             case 'orientador':
                 return $this->orientador()->first();
             default:
-                return $this;
+                return null;
         }
     }
 
@@ -93,6 +93,7 @@ class User extends Authenticatable
     {
         $user = $this->setUser();
         $model = is_null($user) ? $this : $user;
+        
         return $model;
 
     }

@@ -19,7 +19,7 @@
         </a>
     </div>
 </div>
-<div class="card border-2 rounded-tr-none border-left-primary border-bottom-primary shadow h-100 py-2">
+<div class="card rounded-tr-none border-l-4 border-b-4 border-t-0 border-r-0 border-indigo-500 shadow h-100 py-2">
 
     <div class="card-body">
         <div class="row no-gutters align-items-center">

@@ -19,7 +19,8 @@ class TccFactory extends Factory
         return [
             'termo_url'=>fake()->filePath(),
             'historico_url'=>fake()->filePath(),
-            'solicitacao_url'=>fake()->filePath()
+            'solicitacao_url'=>fake()->filePath(),
+            'nome_projeto'=>fake()->word()
         ];
     }
 

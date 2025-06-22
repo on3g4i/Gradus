@@ -16,14 +16,18 @@
                         {{ __('Dashboard') }}
                     </x-nav-link>
                 </div>
+                @php
+                    $patterns = ['tcc.index', 'tcc.create', 'tcc.create', 'tcc.show', 'tcc.edit'];
+                @endphp
                 <!-- Navigation Links -->
-                <div class="hidden sm:flex sm:items-center sm:ms-6">
+                <div class="hidden sm:flex sm:items-center ">
                     <x-dropdown align="right" width="48">
                         <x-slot name="trigger">
                             <button
                                 class="flex items-center text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition duration-150 ease-in-out">
                                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                                    <x-nav-link>
+
+                                    <x-nav-link :active="request()->routeIs($patterns)">
                                         {{ __("Tcc's") }}
                                     </x-nav-link>
                                 </div>
@@ -149,6 +153,22 @@
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
         </div>
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link href="{{ route('tcc.index') }}" :active="request()->routeIs('dashboard')">
+                {{ __("Tcc's criados por você") }}
+            </x-responsive-nav-link>
+        </div>
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link href="" :active="request()->routeIs('dashboard')">
+                {{ __('Documentos') }}
+            </x-responsive-nav-link>
+        </div>
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link href="{{ route('tcc.create') }}" :active="request()->routeIs('dashboard')">
+                {{ __('Criar novo tcc') }}
+            </x-responsive-nav-link>
+        </div>
+
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200 dark:border-gray-600">

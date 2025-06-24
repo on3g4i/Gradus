@@ -7,6 +7,7 @@ use App\Models\User;
 use Auth;
 use Gate;
 use Illuminate\Http\Request;
+use Validator;
 
 class TccController extends Controller
 {
@@ -21,7 +22,7 @@ class TccController extends Controller
     {
         $user = Auth::user();
 
-        if (is_null($user)) {
+        if (is_null($user->tipo_usuario)) {
             abort(403);
         } else {
             $tccs = $user->getUser()->tccs()->cursorPaginate(2);
@@ -45,7 +46,18 @@ class TccController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $valid = $request->validate([
+            'nome' => 'max:100|required',
+            'descricao' => 'nullable|max:255'
+        ]);
+        $tcc = Tcc::create(
+            [
+                'nome_projeto' => $request['nome'],
+                'descricao' => $request['descricao'],
+                'aluno_id' => Auth::user()->getUser()->id
+            ]
+        );
+        return redirect('tcc.index');
     }
 
     /**
@@ -53,8 +65,9 @@ class TccController extends Controller
      */
     public function show(Tcc $tcc)
     {
+        //Se ele for admin, ele pode ver o tcc tmb
         Gate::authorize('see-tcc', $tcc);
-        return view('tcc.show', ['tcc' => $tcc]);
+        return view('tcc.show', ['tcc' => $tcc, 'nome' => $tcc->aluno()->getUser()->name]);
     }
 
     /**
@@ -62,8 +75,9 @@ class TccController extends Controller
      */
     public function edit(Tcc $tcc)
     {
+
         Gate::authorize('see-tcc', $tcc);
-        return view('tcc.update', ['tcc' => $tcc]);
+        return view('tcc.update', ['tcc' => $tcc, 'nome' => $tcc->aluno()->getUser()->name]);
     }
 
     /**
@@ -71,7 +85,7 @@ class TccController extends Controller
      */
     public function update(Request $request, Tcc $tcc)
     {
-        //
+
     }
 
     /**
@@ -79,6 +93,7 @@ class TccController extends Controller
      */
     public function destroy(Tcc $tcc)
     {
-        //
+        //Acho que somente admins poderão 'apagar' o tcc
+        //Na verdade, usuários como professores podem se recusar a mestrar em um tcc
     }
 }

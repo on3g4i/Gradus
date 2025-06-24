@@ -27,12 +27,11 @@
                 <div class="text-xs font-weight-bold text-primary uppercase mb-1 ">
                     {{$user->name}}
                 </div>
-                @if($user->tipo_usuario == 'aluno')
-                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{$tcc->orientador()->getUser()->name}}</div>
-                @else
-                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{$tcc->aluno()->getUser()->name}}</div>
+                
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{$tcc->nome_projeto}}</div>
+                
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{$tcc->descricao}}</div>
 
-                @endif
             </div>
             <div class="col-auto">
 

@@ -13,6 +13,7 @@ use Str;
 class UserSeeder extends Seeder
 {
     protected static ?string $password = 'danielCosta@test.com';
+    
     /**
      * Run the database seeds.
      */
@@ -38,6 +39,21 @@ class UserSeeder extends Seeder
                 'two_factor_recovery_codes' => null,
                 'remember_token' => Str::random(10),
                 'aluno_id' => $aluno->id
+            ]
+
+        );
+        $orientador = Orientador::factory()->create();
+         User::firstOrCreate(
+            ['email' => 'danielFaria@test.com'],
+            [
+                'name' => 'Daniel Costa',
+                'tipo_usuario' => 'orientador',
+                'email_verified_at' => now(),
+                'password' => Hash::make('costa1234'),
+                'two_factor_secret' => null,
+                'two_factor_recovery_codes' => null,
+                'remember_token' => Str::random(10),
+                'orientador_id' => $orientador->id
             ]
 
         );

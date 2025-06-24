@@ -71,19 +71,19 @@ class User extends Authenticatable
 
     private function aluno()
     {
-        return $this->belongsTo(Aluno::class, 'aluno_id');
+        return $this->belongsTo(Aluno::class, 'aluno_id')->first();
     }
     private function orientador()
     {
-        return $this->belongsTo(Orientador::class, 'orientador_id');
+        return $this->belongsTo(Orientador::class, 'orientador_id')->first();
     }
     private function setUser()
     {
         switch ($this->tipo_usuario) {
             case 'aluno':
-                return $this->aluno()->first();
+                return $this->aluno();
             case 'orientador':
-                return $this->orientador()->first();
+                return $this->orientador();
             default:
                 return null;
         }
@@ -92,8 +92,8 @@ class User extends Authenticatable
     public function getUser()
     {
         $user = $this->setUser();
-        $model = is_null($user) ? $this : $user;
-        
+        $model = is_null($user) ? abort(403) : $user;
+       
         return $model;
 
     }

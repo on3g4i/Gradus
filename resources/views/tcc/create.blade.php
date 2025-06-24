@@ -1,6 +1,6 @@
 <x-app-layout title="Criar Novo Tcc">
     <x-authentication-card>
-      
+
 
         <x-validation-errors class="mb-4" />
 
@@ -8,28 +8,22 @@
             @csrf
 
             <div>
-                <x-label for="name" value="{{ __('Name') }}" />
-                <x-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required
-                    autofocus autocomplete="name" />
+                <x-label for="nome" value="{{ __('Nome do projeto') }}" />
+                <x-input id="nome" class="block mt-1 w-full" type="text" name="nome" :value="old('nome')" required
+                    autofocus autocomplete="nome" />
             </div>
 
             <div class="mt-4">
-                <x-label for="email" value="{{ __('Email') }}" />
-                <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required
-                    autocomplete="username" />
+                <x-label for="descricao" value="{{ __('Descricao') }}" />
+                <textarea id="descricao"
+                    class="block mt-1 w-full recize-y p-3 border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm"
+                    type="descricao" name="descricao" :value="old('descricao')" required autofocus
+                    autocomplete="descricao"> </textarea>
             </div>
 
-            <div class="mt-4">
-                <x-label for="password" value="{{ __('Password') }}" />
-                <x-input id="password" class="block mt-1 w-full" type="password" name="password" required
-                    autocomplete="new-password" />
-            </div>
 
-            <div class="mt-4">
-                <x-label for="password_confirmation" value="{{ __('Confirm Password') }}" />
-                <x-input id="password_confirmation" class="block mt-1 w-full" type="password"
-                    name="password_confirmation" required autocomplete="new-password" />
-            </div>
+
+
 
             @if (Laravel\Jetstream\Jetstream::hasTermsAndPrivacyPolicyFeature())
                         <div class="mt-4">
@@ -48,11 +42,10 @@
                         </div>
             @endif
 
-            <div class="flex items-center justify-end mt-4">
-   
+            <div class="flex items-center justify-center mt-4 ">
 
                 <x-button class="ms-4">
-                    {{ __('Crie o seu tcc') }}
+                    {{ __('Criar') }}
                 </x-button>
             </div>
         </form>

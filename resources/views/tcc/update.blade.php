@@ -1,6 +1,8 @@
-@props(['tcc'])
-<x-app-layout  :title=" 'Tcc de '. $tcc->aluno()->getUser()->name">
-
+@props(['tcc', 'nome'])
+<x-app-layout>
+    <x-slot name="title">
+        Tcc do(a) aluno(a) {{ $nome }}
+    </x-slot>
     <x-form-section submit="tcc.update" class="mt-5 border-t p-8 md:p-7">
         <x-slot name="title">
             {{ __('Editar Tcc') }}
@@ -12,7 +14,7 @@
 
         <x-slot name="form">
             <!-- Profile Photo -->
-        
+
 
             <!-- Name -->
             <div class="col-span-6 sm:col-span-4">
@@ -35,7 +37,7 @@
 
         <x-slot name="actions">
 
-            <x-button wire:loading.attr="disabled" >
+            <x-button wire:loading.attr="disabled">
                 {{ __('Save') }}
             </x-button>
         </x-slot>

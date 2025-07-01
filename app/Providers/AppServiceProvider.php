@@ -2,8 +2,7 @@
 
 namespace App\Providers;
 
-use App\Models\Aluno;
-use App\Models\Orientador;
+
 use App\Models\Tcc;
 use App\Models\User;
 use Auth;
@@ -25,24 +24,36 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::define('see-tcc', function ( User $user, Tcc $tcc) {
-           
+        Gate::define('see-tcc', function (User $user, Tcc $tcc) {
+            if (Gate::allows('is-admin', [$user])) {
+                return true;
+            }
             switch ($user->tipo_usuario) {
-                case 'admin':
-                    return true;
                 case 'aluno':
-                    return $tcc->aluno_id == $user->aluno_id ;
+                    return $tcc->aluno->is($user);
                 case 'orientador':
-                    return $tcc->orientador_id == $user->orientador_id;
+                    return $tcc->orientador->is($user);
                 default:
                     return false;
             }
         });
         //Acho que eu posso fazer uma interceptação com middleware //Vou fazer isso :> ?
         Gate::define('is-admin', function (User $user) {
-
-            return $user->tipo_usuario == 'admin';
+            return $user->isAdmin();
         });
-
+        Gate::define('is-aluno', function (User $user) {
+            return $user->isAluno();
+        });
+        Gate::define('is-orientador', function (User $user) {
+            return $user->isOrientador();
+        });
+        Gate::define('can-edit', function (User $user, Tcc $tcc) {
+            Gate::authorize('see-tcc', [$user, $tcc]);
+            if (Gate::denies('is-aluno')) {
+                return true;
+            } else {
+                return false;
+            }
+        });
     }
 }

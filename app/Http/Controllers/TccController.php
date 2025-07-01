@@ -21,16 +21,13 @@ class TccController extends Controller
     public function index()
     {
         $user = Auth::user();
-
-        if (is_null($user->tipo_usuario)) {
-            abort(403);
+        if (Gate::allows('is-admin')) {
+            $tccs = Tcc::with(['aluno', 'orientador'])->paginate(3);
         } else {
-            $tccs = $user->getUser()->tccs()->cursorPaginate(2);
-            if (Gate::allows('is-admin')) {
-                $tccs = Tcc::all()->cursorPaginate(5);
-            }
-            return view('tcc.tccs', ['tccs' => $tccs]);
+            $tccs = $user->tccs()->with(['aluno', 'orientador'])->paginate(3);
         }
+        return view('tcc.tccs', ['tccs' => $tccs]);
+
     }
 
     /**
@@ -38,7 +35,11 @@ class TccController extends Controller
      */
     public function create()
     {
-        return view('tcc.create');
+        if (Gate::denies('is-aluno')) {
+            return view('tcc.create');
+        } else {
+            abort(404);
+        }
     }
 
     /**
@@ -46,17 +47,24 @@ class TccController extends Controller
      */
     public function store(Request $request)
     {
+        //Faço as verificações dos dados passados, que vai ser o documento de termo;
+        
         $valid = $request->validate([
             'nome' => 'max:100|required',
-            'descricao' => 'nullable|max:255'
+            'descricao' => 'nullable|max:255',
+            'aluno'=> 'required|exists:users,matricula'
+
         ]);
+        //Crio o tcc com os dados (Sem a necessidade de criar TODOS os documentos de uma vez)
         $tcc = Tcc::create(
             [
-                'nome_projeto' => $request['nome'],
-                'descricao' => $request['descricao'],
-                'aluno_id' => Auth::user()->getUser()->id
+                'nome_projeto' => $valid['nome'],
+                'descricao' => $valid['descricao'],
+                'orientador_id' => Auth::user()->id,
+                'aluno_id' => User::where('matricula', $valid['aluno'])->get('id')
             ]
         );
+        //Redireciono para o 'index'
         return redirect('tcc.index');
     }
 
@@ -65,9 +73,9 @@ class TccController extends Controller
      */
     public function show(Tcc $tcc)
     {
-        //Se ele for admin, ele pode ver o tcc tmb
+        //Ele pode ver o tcc se ele tiver relacionado à ele
         Gate::authorize('see-tcc', $tcc);
-        return view('tcc.show', ['tcc' => $tcc, 'nome' => $tcc->aluno()->getUser()->name]);
+        return view('tcc.show', ['tcc' => $tcc, 'nome' => $tcc->aluno->name]);
     }
 
     /**
@@ -75,9 +83,9 @@ class TccController extends Controller
      */
     public function edit(Tcc $tcc)
     {
-
-        Gate::authorize('see-tcc', $tcc);
-        return view('tcc.update', ['tcc' => $tcc, 'nome' => $tcc->aluno()->getUser()->name]);
+        //Ele só edita se o tcc for dele e se não for um aluno
+        Gate::authorize('can-edit', $tcc);
+        return view('tcc.update', ['tcc' => $tcc, 'nome' => $tcc->aluno->name]);
     }
 
     /**
@@ -85,7 +93,7 @@ class TccController extends Controller
      */
     public function update(Request $request, Tcc $tcc)
     {
-
+        //Pego o request e modifico o tcc de acordo com os dados passados
     }
 
     /**
@@ -93,7 +101,9 @@ class TccController extends Controller
      */
     public function destroy(Tcc $tcc)
     {
-        //Acho que somente admins poderão 'apagar' o tcc
-        //Na verdade, usuários como professores podem se recusar a mestrar em um tcc
+        //Orientadores poderão 'apagar' o tcc, mas com softdeletes
+        //Admins vão poder, realmente, apaga-los da base de dados
+        
+
     }
 }

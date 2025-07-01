@@ -17,10 +17,8 @@ class TccFactory extends Factory
     public function definition(): array
     {
         return [
-            'termo_url'=>fake()->filePath(),
-            'historico_url'=>fake()->filePath(),
-            'solicitacao_url'=>fake()->filePath(),
-            'nome_projeto'=>fake()->word()
+            'nome_projeto' => fake()->word(),
+            'descricao' => fake()->text()
         ];
     }
 

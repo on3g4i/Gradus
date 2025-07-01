@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DocController;
 use App\Http\Controllers\TccController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,6 +16,7 @@ Route::middleware([
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
-    Route::resource('tcc',TccController::class)->withTrashed(['show']);
+    Route::resource('tcc',TccController::class)->withTrashed(['index']);
+    Route::resource('doc', DocController::class);
 
 });

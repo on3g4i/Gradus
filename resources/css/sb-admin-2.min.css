@@ -8801,6 +8801,8 @@ form.user .form-control-user {
 }
 
 footer.sticky-footer {
+    position: relative;
+    bottom: 0;
     padding: 2rem 0;
     flex-shrink: 0
 }

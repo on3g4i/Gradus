@@ -17,11 +17,11 @@ class Tcc extends Model
     ];
     public function aluno()
     {
-        return $this->belongsTo(Aluno::class)->first();
+        return $this->belongsTo(User::class);
     }
     public function orientador()
     {
-        return $this->belongsTo(Orientador::class)->first();
+        return $this->belongsTo(User::class);
     }
     public function documentos()
     {

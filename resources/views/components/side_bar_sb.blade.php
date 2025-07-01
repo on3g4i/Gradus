@@ -1,11 +1,9 @@
 <ul class="navbar-nav dark:bg-gray-800 sidebar sidebar-dark accordion hidden sm:flex md:flex" id="accordionSidebar">
 
     <!-- Sidebar - Brand -->
-    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
-        <div class="sidebar-brand-icon rotate-n-15">
-            <i class="fas fa-laugh-wink"></i>
-        </div>
-        <div class="sidebar-brand-text mx-3">SB Admin <sup>2</sup></div>
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('dashboard')}}">
+        <x-application-mark class="block h-9 w-auto" />
+        <div class="sidebar-brand-text mx-3">Arquivador</div>
     </a>
 
     <!-- Divider -->
@@ -30,7 +28,7 @@
     <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true"
             aria-controls="collapseTwo">
-            <i class="fas fa-fw fa-cog"></i>
+            <i class="fa-solid fa-file"></i>
             <span>Documentos</span>
         </a>
         <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
@@ -51,7 +49,7 @@
         </a>
         <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{ route( 'tcc.index')}}">Tccs's criados por você    </a>
+                <a class="collapse-item" href="{{ route('tcc.index')}}">Tccs's criados por você </a>
                 <a class="collapse-item" href="{{ route('tcc.create')}}">Criar novo Tcc</a>
             </div>
         </div>
@@ -60,7 +58,7 @@
     <!-- Divider -->
 
 
- 
+
 
 
 

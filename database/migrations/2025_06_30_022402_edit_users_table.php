@@ -11,9 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('aluno', function (Blueprint $table) {
-            Schema::dropColumns('aluno', 'alunocol');
-            $table->string('registro', 7);
+         Schema::table('users', function (Blueprint $table) {
+            //Adiciona a coluna CPF 
+            
+            if (!Schema::hasColumn('users', 'matricula')) {
+                $table->string('matricula', 11)->nullable();
+
+            } 
+         
+
         });
     }
 
@@ -22,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('aluno');
+        //
     }
 };

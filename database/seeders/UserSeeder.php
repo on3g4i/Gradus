@@ -13,21 +13,24 @@ use Str;
 class UserSeeder extends Seeder
 {
     protected static ?string $password = 'danielCosta@test.com';
-    
+
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
+        //ADMIN PARA TESTES  
         User::firstOrCreate(
             ['email' => 'admin@escola.com'],
             [
                 'name' => 'Admin Principal',
                 'tipo_usuario' => 'admin',
-                'password' => bcrypt('senha123')
+                'password' => Hash::make('senha123'),
+                
+
             ]
         );
-         $aluno = Aluno::factory()->create();
+        // ALUNO PARA TESTES
         User::firstOrCreate(
             ['email' => 'danielCosta@test.com'],
             [
@@ -38,12 +41,12 @@ class UserSeeder extends Seeder
                 'two_factor_secret' => null,
                 'two_factor_recovery_codes' => null,
                 'remember_token' => Str::random(10),
-                'aluno_id' => $aluno->id
+                'matricula' => fake()->numerify('#######')
             ]
 
         );
-        $orientador = Orientador::factory()->create();
-         User::firstOrCreate(
+        //ORIENTADOR PARA TESTES
+        User::firstOrCreate(
             ['email' => 'danielFaria@test.com'],
             [
                 'name' => 'Daniel Costa',
@@ -53,24 +56,11 @@ class UserSeeder extends Seeder
                 'two_factor_secret' => null,
                 'two_factor_recovery_codes' => null,
                 'remember_token' => Str::random(10),
-                'orientador_id' => $orientador->id
             ]
 
         );
-        User::factory()->count(10)->create()->each(
-            function ($user) {
-                switch ($user->tipo_usuario) {
-                    case 'aluno':
-                        $usuario = Aluno::factory()->create();
-                        $user->aluno_id = $usuario->id;
-                        break;
-                    case 'orientador':
-                        $usuario = Orientador::factory()->create();
-                        $user->orientador_id = $usuario->id;
-                        break;
-                }
-                $user->save();
-            }
-        );
+        User::factory()->count(10)->create();
+
+
     }
 }

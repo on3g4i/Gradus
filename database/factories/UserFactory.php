@@ -35,7 +35,8 @@ class UserFactory extends Factory
             'two_factor_recovery_codes' => null,
             'remember_token' => Str::random(10),
             'profile_photo_path' => null,
-            'tipo_usuario' => fake()->randomElement(['aluno', 'orientador'])
+            'tipo_usuario' => fake()->randomElement(['aluno', 'orientador']),
+            'matricula' => fake()->numerify('#######')
         ];
     }
 

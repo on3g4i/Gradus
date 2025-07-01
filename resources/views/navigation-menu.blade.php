@@ -13,11 +13,12 @@
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
+                        {{ ('Dashboard') }}
                     </x-nav-link>
                 </div>
                 @php
                     $patterns = ['tcc.index', 'tcc.create', 'tcc.create', 'tcc.show', 'tcc.edit'];
+                    $patterns_doc = ['doc.index', 'doc.create', 'doc.create', 'doc.show', 'doc.edit'];
                 @endphp
                 <!-- Navigation Links -->
                 <div class="hidden sm:flex sm:items-center ">
@@ -59,18 +60,48 @@
                         </x-slot>
                     </x-dropdown>
                 </div>
+
                 <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('')">
-                        {{ __('Dashboard') }}
-                    </x-nav-link>
+                <div class="hidden sm:flex sm:items-center ">
+                    <x-dropdown align="right" width="48">
+                        <x-slot name="trigger">
+                            <button
+                                class="flex items-center text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition duration-150 ease-in-out">
+                                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+
+                                    <x-nav-link :active="request()->routeIs($patterns_doc)">
+                                        {{ __("Documentos") }}
+                                    </x-nav-link>
+                                </div>
+                                <div class="ms-1">
+                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd"
+                                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                            </button>
+                        </x-slot>
+
+                        <x-slot name="content">
+                            <div class="block px-4 py-2 text-xs text-gray-400">
+                                {{ __("Documentos") }}
+                            </div>
+
+                            <x-dropdown-link href="{{ route('tcc.index') }}">
+                                {{ __("Tcc's criados por você") }}
+                            </x-dropdown-link>
+                            <x-dropdown-link href="">
+                                {{ __("Documentos") }}
+                            </x-dropdown-link>
+                            <x-dropdown-link href="{{ route('tcc.create') }}">
+                                {{ __("Criar novo Tcc") }}
+                            </x-dropdown-link>
+                        </x-slot>
+                    </x-dropdown>
                 </div>
-                <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('')">
-                        {{ __('Dashboard') }}
-                    </x-nav-link>
-                </div>
+
             </div>
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">

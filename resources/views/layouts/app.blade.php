@@ -2,7 +2,7 @@
     $sideBar = Route::currentRouteName() != 'profile.show';
 
 @endphp
-@props(['title'=> 'Painel de Controle'])
+@props(['title' => 'Painel de Controle'])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
@@ -30,7 +30,8 @@
 
 </head>
 
-<body class="font-sans antialiased">
+<body class="font-sans antialiased dark:bg-gray-900">
+
     <x-banner />
     @livewire('navigation-menu')
 
@@ -54,12 +55,13 @@
                 <x-side_bar_sb />
             @endif
 
+
             <!-- Content Wrapper -->
             <div id="content-wrapper" class="d-flex flex-column mt-5">
                 <main id="content">
                     <div class="container-fluid">
-                        @if (isset($title) && $sideBar  )
-                            <h1 {{$attributes->class(['h3','mb-0','text-white'])}}> {{ $title }}</h1>
+                        @if (isset($title) && $sideBar)
+                            <h1 {{$attributes->class(['h3', 'mb-0', 'text-white'])}}> {{ $title }}</h1>
                         @endif
                         {{ $slot }}
                     </div>
@@ -67,13 +69,12 @@
             </div>
 
         </div>
-        @if ($sideBar)
-            <!-- Footer -->
-            <x-footer_sb />
-            <!-- End of Footer -->
-        @endif
-
     </div>
+    @if ($sideBar)
+        <!-- Footer -->
+        <x-footer_sb />
+        <!-- End of Footer -->
+    @endif
 
     @stack('modals')
     @livewireScripts

@@ -29,6 +29,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'matricula'
     ];
 
     /**
@@ -64,38 +65,48 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-    public function tccs()
+    public function tccsComoAluno()
     {
-        return $this->hasMany(Tcc::class);
+        return $this->hasMany(Tcc::class, 'aluno_id');
     }
 
-    private function aluno()
+    // Relação com TCCs onde o usuário é orientador
+    public function tccsComoOrientador()
     {
-        return $this->belongsTo(Aluno::class, 'aluno_id')->first();
+        return $this->hasMany(Tcc::class, 'orientador_id');
     }
-    private function orientador()
+
+    // Escopo para filtrar alunos
+    public function scopeAlunos($query)
     {
-        return $this->belongsTo(Orientador::class, 'orientador_id')->first();
+        return $query->where('tipo_usuario', 'aluno');
     }
-    private function setUser()
+
+    // Escopo para filtrar orientadores
+    public function scopeOrientadores($query)
+    {
+        return $query->where('tipo_usuario', 'orientador');
+    }
+    public function tccs()
     {
         switch ($this->tipo_usuario) {
             case 'aluno':
-                return $this->aluno();
+                return $this->tccsComoAluno();
             case 'orientador':
-                return $this->orientador();
-            default:
-                return null;
+                return $this->tccsComoOrientador();
+
         }
     }
-
-    public function getUser()
+    public function isAluno()
     {
-        $user = $this->setUser();
-        $model = is_null($user) ? abort(403) : $user;
-       
-        return $model;
-
+        return $this->tipo_usuario == 'aluno';
     }
-
+    public function isOrientador()
+    {
+        return $this->tipo_usuario == 'orientador';
+    }
+    public function isAdmin()
+    {
+        return $this->tipo_usuario == 'admin';
+    }
 }

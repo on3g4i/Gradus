@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DocController;
+use App\Http\Controllers\DocumentoController;
 use App\Http\Controllers\TccController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +18,5 @@ Route::middleware([
         return view('dashboard');
     })->name('dashboard');
     Route::resource('tcc',TccController::class)->withTrashed(['index']);
-    Route::resource('doc', DocController::class);
-
+    
 });

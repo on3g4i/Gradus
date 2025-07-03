@@ -25,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::define('see-tcc', function (User $user, Tcc $tcc) {
-            if (Gate::allows('is-admin', [$user])) {
+            if ($user->isAdmin()) {
                 return true;
             }
             switch ($user->tipo_usuario) {
@@ -48,8 +48,15 @@ class AppServiceProvider extends ServiceProvider
             return $user->isOrientador();
         });
         Gate::define('can-edit', function (User $user, Tcc $tcc) {
-            Gate::authorize('see-tcc', [$user, $tcc]);
-            if (Gate::denies('is-aluno')) {
+            Gate::authorize('see-tcc', $tcc);
+            if (!$user->isAluno()) {
+                return true;
+            } else {
+                return false;
+            }
+        });
+        Gate::define('can-create', function (User $user) {
+                if (!$user->isAluno()) {
                 return true;
             } else {
                 return false;

@@ -76,17 +76,7 @@ class User extends Authenticatable
         return $this->hasMany(Tcc::class, 'orientador_id');
     }
 
-    // Escopo para filtrar alunos
-    public function scopeAlunos($query)
-    {
-        return $query->where('tipo_usuario', 'aluno');
-    }
-
-    // Escopo para filtrar orientadores
-    public function scopeOrientadores($query)
-    {
-        return $query->where('tipo_usuario', 'orientador');
-    }
+   
     public function tccs()
     {
         switch ($this->tipo_usuario) {

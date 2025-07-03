@@ -11,9 +11,10 @@ class Tcc extends Model
     use HasFactory, SoftDeletes;
     protected $table = 'tcc';
     protected $fillable = [
-        'termo_url',
-        'historico_url',
-        'solicitacao_url',
+        'orientador_id',
+        'aluno_id',
+        'nome_projeto',
+        'descricao'
     ];
     public function aluno()
     {

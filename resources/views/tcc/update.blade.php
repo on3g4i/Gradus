@@ -21,11 +21,11 @@
                     <div class="col-span-6 sm:col-span-4">
                         <x-label for="descricao" value="{{ __('Descrição') }}" />
                         <textarea id="descricao"
-                            class="block mt-1 w-full resize-y p-3 border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm"
-                            type="descricao" name="descricao" :value="old('descricao')" required autofocus
+                            class="block h-fit mt-1 w-full resize-y p-3 border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm"
+                            type="descricao" name="descricao" :value="old('descricao')" autofocus
                             autocomplete="descricao"> {{$tcc->descricao}} </textarea>
                     </div>
-                </div>
+                </div>  
             </div>
             <x-slot name="mensagem">
                 Salvar mudanças

@@ -1,6 +1,4 @@
-@php
 
-@endphp
 @props(['tcc'])
 
 <div class="flex flex-col">
@@ -11,29 +9,26 @@
                 <form action="{{route('tcc.destroy', ['tcc' => $tcc])}}" method="POST">
                     @csrf
                     @method('DELETE')
-                    <button class="bg-purple rounded-t-md font-semibold text-xs text-white p-3 block size-fit"
-                        type="submit">
+                    <x-botoes-card type="submit">
                         <i class="fa-solid fa-eraser"></i>
                         Deletar
-                    </button>
+                    </x-botoes-card>
                 </form>
             </div>
             <div class="self-end">
 
-                <a class="bg-purple rounded-t-md font-semibold text-xs text-white p-3 block size-fit"
-                    href="{{route('tcc.edit', ['tcc' => $tcc])}}">
+                <x-link-card href="{{route('tcc.edit', ['tcc' => $tcc])}}">
                     <i class="fa fa-pencil " aria-hidden="true"></i>
                     Editar
-                </a>
+                </x-link-card>
             </div>
 
         @endif
         <div class="self-end">
-            <a class="bg-purple rounded-t-md font-semibold text-xs text-white p-3  block size-fit"
-                href="{{route('tcc.show', ['tcc' => $tcc])}}">
+            <x-link-card href="{{route('tcc.show', ['tcc' => $tcc])}}">
                 <i class="fa fa-eye " aria-hidden="true"></i>
                 Vizualizar
-            </a>
+            </x-link-card>
         </div>
     </div>
     <div class="rounded rounded-tr-none dark:bg-gray-800 text-white py-2">
@@ -48,8 +43,8 @@
                             Orientador :{{$tcc->orientador->name}}
                         </div>
                     </div>
-                    <div class="h5 mb-0 font-weight-bold text-gray-300">Nome do projeto: {{$tcc->nome_projeto}}</div>
-                    <div class="h5 mb-0 font-weight-bold text-gray-300">{{$tcc->descricao}}</div>
+                    <div class="h6 mb-0 text-gray-300">Nome do projeto: {{$tcc->nome_projeto}}</div>
+                    <div class="h6 mb-0 text-gray-300">Descrição: {{$tcc->descricao}}</div>
                 </div>
             </div>
         </div>

@@ -2,8 +2,8 @@
     <x-form :action=" route('tcc.store')">
         <div>
             <x-label for="nome" value="{{ __('Nome do projeto') }}" />
-            <x-input id="nome" class="block mt-1 w-full" type="text" name="nome" :value="old('nome')" required autofocus
-                autocomplete="nome" />
+            <x-input id="nome" class="block mt-1 w-full text-white" type="text" name="nome" :value="old('nome')"
+                required autofocus autocomplete="nome" />
         </div>
 
         <div class="mt-4">
@@ -13,6 +13,11 @@
                 type="matricula" name="matricula" :value="old('matricula')" required autofocus
                 autocomplete="matricula" />
         </div>
+        <div>
+            <x-label for="data" value="{{ __('Data de entrega') }}" />
+            <x-input id="data" class="block mt-1 w-full" type="date" name="data" required autofocus
+                autocomplete="data" />
+        </div>
         <div class="mt-4">
             <x-label for="descricao" value="{{ __('Descrição') }}" />
             <textarea id="descricao"
@@ -20,6 +25,7 @@
                 type="descricao" name="descricao" :value="old('descricao')" required autofocus
                 autocomplete="descricao"> </textarea>
         </div>
+
         <x-slot name="mensagem">Criar</x-slot>
 
     </x-form>

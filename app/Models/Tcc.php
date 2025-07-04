@@ -14,7 +14,8 @@ class Tcc extends Model
         'orientador_id',
         'aluno_id',
         'nome_projeto',
-        'descricao'
+        'descricao',
+        'dia_defesa'
     ];
     public function aluno()
     {

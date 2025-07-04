@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Tcc;
 use App\Models\User;
 use Auth;
+use DB;
 use Error;
 use Gate;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Validator;
 
 class TccController extends Controller
@@ -51,23 +53,30 @@ class TccController extends Controller
         $valid = $request->validate([
             'nome' => 'max:100|required',
             'descricao' => 'nullable|max:255',
-            'matricula' => 'required|exists:users,matricula'
+            'matricula' => 'required|exists:users,matricula',
+            'data' => [
+                'nullable',
+                Rule::date()->after(today()),
+            ]
+
 
         ]);
         //Crio o tcc com os dados (Sem a necessidade de criar TODOS os documentos de uma vez)
-        $aluno_id = User::where('matricula', $valid['matricula'])->value('id');
+        $aluno_id = User::where('matricula', $valid['matricula'])->first()->id;
+       
         $tcc = Tcc::create(
             [
                 'nome_projeto' => $valid['nome'],
                 'descricao' => $valid['descricao'],
                 'orientador_id' => Auth::user()->id,
-                'aluno_id' => $aluno_id
+                'aluno_id' => $aluno_id ,
+                'dia_defesa' => $valid['data']
             ]
         );
 
 
         //Redireciono para o menu de criação do termo
-        return redirect('');
+        return redirect()->route('documento.termo');
     }
 
     /**
@@ -113,7 +122,7 @@ class TccController extends Controller
         //Os orientadores NÃO PODEM apagar o tcc do sistema diretamente
         if (Gate::allows('is-orientador')) {
             $tcc->delete();
-        //O admin ss
+            //O admin ss
         } elseif (Gate::allows('is-admin')) {
             $tcc->forceDelete();
         }

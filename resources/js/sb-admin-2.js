@@ -15,7 +15,7 @@
     element.addEventListener('click', e => {
       let toggledButton = document.querySelector('li.nav-item.active')
       toggledButton.classList.remove('active')
-      e.classList.add(active)
+      e.classList.add('active')
     })
   });
 

@@ -29,6 +29,8 @@ class DocumentoController extends Controller
         //Coloco ele no storage do laravel
         //Envio para o admin via email ?
         $valid = $request->validate();
+        //Para dar o commit certo
+        
     }
 
     /**

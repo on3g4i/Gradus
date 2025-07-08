@@ -63,13 +63,13 @@ class TccController extends Controller
         ]);
         //Crio o tcc com os dados (Sem a necessidade de criar TODOS os documentos de uma vez)
         $aluno_id = User::where('matricula', $valid['matricula'])->first()->id;
-       
+
         $tcc = Tcc::create(
             [
                 'nome_projeto' => $valid['nome'],
                 'descricao' => $valid['descricao'],
                 'orientador_id' => Auth::user()->id,
-                'aluno_id' => $aluno_id ,
+                'aluno_id' => $aluno_id,
                 'dia_defesa' => $valid['data']
             ]
         );
@@ -127,10 +127,6 @@ class TccController extends Controller
             $tcc->forceDelete();
         }
         return redirect()->route('tcc.index');
-
-
-
-
 
     }
 }

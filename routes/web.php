@@ -17,6 +17,6 @@ Route::middleware([
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
-    Route::resource('tcc',TccController::class)->withTrashed(['index']);
+    Route::resource('tcc',TccController::class);
     
 });

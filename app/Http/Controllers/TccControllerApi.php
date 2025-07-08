@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Database\Eloquent\Casts\Json;
 use Illuminate\Http\Request;
 use App\Models\Tcc;
 use App\Models\User;
@@ -16,27 +17,34 @@ class TccControllerApi extends Controller
 
     public function index()
     {
-        try {
-            $user = Auth::user();
-            if (Gate::allows('is-admin')) {
-                //Ver todos os documentos, inclusive os deletados
-                $tccs = Tcc::with(['aluno', 'orientador'])->withTrashed()->paginate(2);
-            } else {
-                $tccs = $user->tccs()->with(['aluno', 'orientador'])->paginate(2);
-            }
+        $tccs = Tcc::all();
+        return response()->json([
+            "message"=>"Tccs pegos com sucesso",
+            "response"=>$tccs,
+            "errors"=>[]
+        ], 200);
 
-            return response()->json([
-                "message" => "Busca realizada com sucesso",
-                "response" => $tccs,
-                "errors" => [],
-            ], 200);
-        } catch (\Exception $e) {
-            return response()->json([
-                "message" => "Ocorreu um erro na busca",
-                "response" => [],
-                "errors" => [$e->getMessage()]
-            ], 500);
-        }
+        // try {
+        //     $user = Auth::user();
+        //     if (Gate::allows('is-admin')) {
+        //         //Ver todos os documentos, inclusive os deletados
+        //         $tccs = Tcc::with(['aluno', 'orientador'])->withTrashed()->paginate(2);
+        //     } else {
+        //         $tccs = $user->tccs()->with(['aluno', 'orientador'])->paginate(2);
+        //     }
+
+        //     return response()->json([
+        //         "message" => "Busca realizada com sucesso",
+        //         "response" => $tccs->toJson(),
+        //         "errors" => [],
+        //     ], 200);
+        // } catch (\Exception $e) {
+        //     return response()->json([
+        //         "message" => "Ocorreu um erro na busca",
+        //         "response" => [],
+        //         "errors" => [$e->getMessage()]
+        //     ], 500);
+        // }
     }
 
     /**
@@ -91,22 +99,38 @@ class TccControllerApi extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Tcc $tcc)
+    public function show($id)
     {
-        //Ele pode ver o tcc se ele tiver relacionado à ele
-        Gate::authorize('see-tcc', $tcc);
-        return view('tcc.show', ['tcc' => $tcc, 'nome' => $tcc->aluno->name]);
+        //Por mais que haja uma gate, to garantindo que vou mandar alguma coisa com o móvel
+        try {
+            $objectTcc = Tcc::find($id);
+            //Ele pode ver o tcc se ele tiver relacionado à ele
+            Gate::authorize('see-tcc', $objectTcc);
+            return response()->json([
+                'message' => "Tcc encontrado com sucesso",
+                'response' => $objectTcc,
+                'errors' => []
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => "Houve um erro na busca",
+                'response' => [],
+                'errors' => [$e->getMessage()]
+            ],500);
+        }
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Tcc $tcc)
-    {
-        //Ele só edita se o tcc for dele e se não for um aluno
-        Gate::authorize('can-edit', $tcc);
-        return view('tcc.update', ['tcc' => $tcc, 'nome' => $tcc->aluno->name]);
-    }
+
+    // Acho que essa é desnecessária
+    // public function edit(Tcc $tcc)
+    // {
+    //     //Ele só edita se o tcc for dele e se não for um aluno
+    //     Gate::authorize('can-edit', $tcc);
+    //     return view('tcc.update', ['tcc' => $tcc, 'nome' => $tcc->aluno->name]);
+    // }
 
     /**
      * Update the specified resource in storage.

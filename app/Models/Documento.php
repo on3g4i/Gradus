@@ -11,12 +11,12 @@ class Documento extends Model
     protected $table = 'documento';
     protected $fillable = [
         'tipo',
-        'autor',
-        'permissao',
+        'autor_id',
         'url'
     ];
     public function tcc()
     {
       return  $this->belongsTo(Tcc::class);
     }
+
 }

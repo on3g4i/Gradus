@@ -18,8 +18,6 @@ class DocumentoFactory extends Factory
     {
         return [
             'tipo' => fake()->word(),
-            'autor' => fake()->name(),
-            'permissao' => fake()->word(),
             'url' => fake()->unique()->filePath()
         ];
     }

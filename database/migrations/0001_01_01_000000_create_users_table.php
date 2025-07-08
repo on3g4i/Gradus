@@ -12,15 +12,7 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('orientador', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-        Schema::create('aluno', function (Blueprint $table) {
-            $table->id();
-            $table->string('alunocol', 45)->nullable();
-            $table->timestamps();
-        });
+
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
@@ -30,8 +22,6 @@ return new class extends Migration {
             $table->rememberToken();
             $table->string('profile_photo_path', 2048)->nullable();
             $table->enum('tipo_usuario', ['aluno', 'orientador', 'admin']);
-            $table->foreignIdFor(Aluno::class, 'aluno_id')->nullable()->constrained('aluno');
-            $table->foreignIdFor(Orientador::class, 'orientador_id')->nullable()->constrained('orientador');
             $table->timestamps();
         });
 

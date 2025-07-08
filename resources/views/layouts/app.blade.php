@@ -1,3 +1,8 @@
+@php
+    $sideBar = Route::currentRouteName() != 'profile.show';
+
+@endphp
+@props(['title' => 'Painel de Controle'])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
@@ -7,32 +12,26 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'Laravel') }}</title>
+    <!-- Styles -->
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <!--Font awesome CDN-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
-
-
-
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
-    <link
-        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
-        rel="stylesheet">
-
-    <!-- Custom styles for this template-->
-    <link href="css/sb-admin-2.min.css" rel="stylesheet">
-    <!-- Styles -->
     @livewireStyles
+
 </head>
 
-<body class="font-sans antialiased">
+<body class="font-sans antialiased dark:bg-gray-900">
+
     <x-banner />
     @livewire('navigation-menu')
 
@@ -47,30 +46,39 @@
             </header>
         @endif
 
+
+
+
         <!-- Page Content -->
-        <main>
-            {{ $slot }}
-        </main>
+        <div id="wrapper">
+            @if ($sideBar)
+                <x-side_bar_sb />
+            @endif
+
+
+            <!-- Content Wrapper -->
+            <div id="content-wrapper" class="d-flex flex-column mt-5">
+                <main id="content">
+                    <div class="container-fluid">
+                        @if (isset($title) && $sideBar)
+                            <h1 {{$attributes->class(['h3', 'mb-0', 'text-white'])}}> {{ $title }}</h1>
+                        @endif
+                        {{ $slot }}
+                    </div>
+                </main>
+            </div>
+
+        </div>
     </div>
+    @if ($sideBar)
+        <!-- Footer -->
+        <x-footer_sb />
+        <!-- End of Footer -->
+    @endif
 
     @stack('modals')
-
     @livewireScripts
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Core plugin JavaScript-->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
-
-    <!-- Custom scripts for all pages-->
-    <script src="js/sb-admin-2.min.js"></script>
-
-    <!-- Page level plugins -->
-    <script src="vendor/chart.js/Chart.min.js"></script>
-
-    <!-- Page level custom scripts -->
-    <script src="js/demo/chart-area-demo.js"></script>
-    <script src="js/demo/chart-pie-demo.js"></script>
 </body>
 
 </html>

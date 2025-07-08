@@ -29,6 +29,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'matricula'
     ];
 
     /**
@@ -63,5 +64,39 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+    public function tccsComoAluno()
+    {
+        return $this->hasMany(Tcc::class, 'aluno_id');
+    }
+
+    // Relação com TCCs onde o usuário é orientador
+    public function tccsComoOrientador()
+    {
+        return $this->hasMany(Tcc::class, 'orientador_id');
+    }
+
+   
+    public function tccs()
+    {
+        switch ($this->tipo_usuario) {
+            case 'aluno':
+                return $this->tccsComoAluno();
+            case 'orientador':
+                return $this->tccsComoOrientador();
+
+        }
+    }
+    public function isAluno()
+    {
+        return $this->tipo_usuario == 'aluno';
+    }
+    public function isOrientador()
+    {
+        return $this->tipo_usuario == 'orientador';
+    }
+    public function isAdmin()
+    {
+        return $this->tipo_usuario == 'admin';
     }
 }

@@ -4,23 +4,26 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Tcc extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
     protected $table = 'tcc';
     protected $fillable = [
-        'termo_url',
-        'historico_url',
-        'solicitacao_url',
+        'orientador_id',
+        'aluno_id',
+        'nome_projeto',
+        'descricao',
+        'dia_defesa'
     ];
     public function aluno()
     {
-        return $this->belongsTo(Aluno::class);
+        return $this->belongsTo(User::class);
     }
     public function orientador()
     {
-        return $this->belongsTo(Orientador::class);
+        return $this->belongsTo(User::class);
     }
     public function documentos()
     {
@@ -30,4 +33,5 @@ class Tcc extends Model
     {
         return $this->hasMany(Defesa::class);
     }
+
 }

@@ -2,6 +2,7 @@
 
 use App\Models\Aluno;
 use App\Models\Orientador;
+use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -17,8 +18,8 @@ return new class extends Migration {
             $table->string('termo_url', 255)->default(null);
             $table->string('historico_url', 255)->default(null);
             $table->string('solicitacao_url', 255)->default(null);
-            $table->foreignIdFor(Aluno::class, 'aluno_id')->constrained('aluno');
-            $table->foreignIdFor(Orientador::class, 'orientador_id')->constrained('orientador');
+            $table->foreignIdFor(User::class, 'aluno_id')->constrained('users');
+            $table->foreignIdFor(User::class, 'orientador_id')->constrained('users');
             $table->timestamps();
         });
     }

@@ -42,7 +42,5 @@ class DocumentoControllerApi extends Controller
                 "errors" => [$e->getMessage()]
             ]);
         }
-
-
     }
 }

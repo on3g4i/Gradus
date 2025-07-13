@@ -19,32 +19,30 @@ class TccControllerApi extends Controller
     {
         $tccs = Tcc::all();
         return response()->json([
-            "message"=>"Tccs pegos com sucesso",
-            "response"=>$tccs,
-            "errors"=>[]
+            "message" => "Tccs pegos com sucesso",
+            "response" => $tccs,
+            "errors" => []
         ], 200);
+    }
 
-        // try {
-        //     $user = Auth::user();
-        //     if (Gate::allows('is-admin')) {
-        //         //Ver todos os documentos, inclusive os deletados
-        //         $tccs = Tcc::with(['aluno', 'orientador'])->withTrashed()->paginate(2);
-        //     } else {
-        //         $tccs = $user->tccs()->with(['aluno', 'orientador'])->paginate(2);
-        //     }
+    public function tcc_docs($id)
+    {
+        $tcc = Tcc::find($id);
+        $docs = $tcc->documentos()->get();
+        if ($docs) {
+            return response()->json([
+                "message" => "Docs do tcc pego com sucesso",
+                "response" => $docs,
+                "errors" => []
+            ]);
+        } else {
+            return response()->json([
+                "message" => "Nenhum documento associado ao TCC",
+                "response" => [],
+                "errors" => []
+            ]);
+        }
 
-        //     return response()->json([
-        //         "message" => "Busca realizada com sucesso",
-        //         "response" => $tccs->toJson(),
-        //         "errors" => [],
-        //     ], 200);
-        // } catch (\Exception $e) {
-        //     return response()->json([
-        //         "message" => "Ocorreu um erro na busca",
-        //         "response" => [],
-        //         "errors" => [$e->getMessage()]
-        //     ], 500);
-        // }
     }
 
     /**
@@ -116,7 +114,7 @@ class TccControllerApi extends Controller
                 'message' => "Houve um erro na busca",
                 'response' => [],
                 'errors' => [$e->getMessage()]
-            ],500);
+            ], 500);
         }
     }
 

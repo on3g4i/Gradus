@@ -76,7 +76,6 @@ class User extends Authenticatable
         return $this->hasMany(Tcc::class, 'orientador_id');
     }
 
-   
     public function tccs()
     {
         switch ($this->tipo_usuario) {
@@ -86,6 +85,11 @@ class User extends Authenticatable
                 return $this->tccsComoOrientador();
 
         }
+
+    }
+    public function documentos()
+    {
+        return $this->hasMany(Documento::class, 'autor_id');
     }
     public function isAluno()
     {
@@ -99,4 +103,5 @@ class User extends Authenticatable
     {
         return $this->tipo_usuario == 'admin';
     }
+
 }

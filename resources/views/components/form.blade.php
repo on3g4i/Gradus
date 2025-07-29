@@ -1,4 +1,4 @@
-@props(['rota', 'action'])
+@props(['rota', 'action', 'mensagem' => 'Criar'])
 
 <div class="p-10  gap-3 ">
     <div class="flex justify-center">

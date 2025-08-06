@@ -3,6 +3,7 @@
 use App\Http\Controllers\DocController;
 use App\Http\Controllers\DocumentoController;
 use App\Http\Controllers\TccController;
+use App\Models\Tcc;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -20,12 +21,24 @@ Route::middleware([
     Route::resource('tcc', TccController::class);
     Route::controller(DocumentoController::class)->group(function () {
         Route::get('/documentos', 'index')->name('documentos.index');
-        Route::get('/documentos/create/termo/{tcc}', 'createTermo')->name('documentos.createTermo');
-        Route::post('/documentos/termo/{tcc}', 'storeTermo')->name('documentos.termo');
-        Route::post('/documentos/tipo', 'selectTipo')->name('documentos.selecao_tipos');
-
+        Route::post('/documentos/create/{tcc}', 'create')->name('documentos.create');
+        Route::post('/documentos/{tcc}', 'store')->name('documentos.store');
+        Route::get('/documentos/tipo/{tcc}', 'tipo')->name('tipos');
+        Route::delete('/documentos/{documento}', 'destroy')->name('documentos.delete');
     });
-    Route::view('/documentos/tipo', 'documents.seleciona-tipo')->name('documentos.tipos');
+    Route::get('/documentos/termo/{tcc}', function (Tcc $tcc) {
+        Gate::authorize('can-edit', $tcc);
+        return view('documents.termo', ['usuario' => Auth::user(), 'tcc' => $tcc]);
+    })->name('termo');
+    Route::get('/documentos/banca/{tcc}', function (Tcc $tcc) {
+        Gate::authorize('can-edit', $tcc);
+        return view('documents.banca', ['usuario' => Auth::user(), 'tcc' => $tcc]);
+    })->name('banca');
+    Route::get('/documentos/defesa/{tcc}', function (Tcc $tcc) {
+        Gate::authorize('can-edit', $tcc);
+        return view('documents.defesa', ['usuario' => Auth::user(), 'tcc' => $tcc]);
+    })->name('defesa');
+
 
 
 });

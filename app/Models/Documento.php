@@ -14,13 +14,14 @@ class Documento extends Model
     'tipo',
     'autor_id',
     'url',
-    'tcc_id'
+    'tcc_id',
+    'nome_arquivo'
   ];
   public function tcc()
   {
     return $this->belongsTo(Tcc::class);
   }
-  public function user()
+  public function autor()
   {
     return $this->belongsTo(User::class);
   }

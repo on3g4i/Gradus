@@ -56,19 +56,19 @@ class TccController extends Controller
         ]);
         //Crio o tcc com os dados (Sem a necessidade de criar TODOS os documentos de uma vez)
         $aluno_id = User::where('matricula', $valid['matricula'])->first()->id;
-
+        $usuario = Auth::user();
         $tcc = Tcc::create(
             [
                 'nome_projeto' => $valid['nome'],
                 'descricao' => $valid['descricao'],
-                'orientador_id' => Auth::user()->id,
+                'orientador_id' => $usuario->id,
                 'aluno_id' => $aluno_id,
                 'dia_defesa' => $valid['data']
             ]
         );
 
         //Redireciono para o menu de criação do termo
-        return to_route('documentos.createTermo', ['tcc' => $tcc, 'usuario' => Auth::user()]);
+        return view('documents.termo', ['tcc' => $tcc, 'usuario' => $usuario]);
     }
 
     /**
@@ -112,13 +112,7 @@ class TccController extends Controller
     {
         // Se ele pode editar
         Gate::authorize('can-edit', $tcc);
-        //Os orientadores NÃO PODEM apagar o tcc do sistema diretamente
-        if (Gate::allows('is-orientador')) {
-            $tcc->delete();
-            //O admin ss
-        } elseif (Gate::allows('is-admin')) {
-            $tcc->forceDelete();
-        }
+        $tcc->delete();
         return redirect()->route('tcc.index');
     }
 }

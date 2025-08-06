@@ -9,15 +9,19 @@
                 <a href="">
                     <div class="text-center">
                         <i class="fa-solid fa-file-pdf fa-xl" style="color: red"></i>
-                        <p>{{$documento->tipo}}</p>
+                        <p>{{$documento->nome_arquivo}}</p>
                     </div>
                 </a>
                 <div class="flex justify-around">
                     <a href=""><i class="fa-solid fa-download"></i></a>
-                    <a href=""><i class="fa-solid fa-trash"></i></a>
+                    <form action="{{route('documentos.delete', ['documento' => $documento])}}" method="POST">
+                        @method('DELETE')
+                        @csrf
+                        <button type="submitp"><i class="fa-solid fa-trash"></i></a></button>
+                    </form>
                 </div>
             </x-card-corpo-base>
         @endforeach
-        <x-card-criar-docs />
+        <x-card-criar-docs :tcc="$tcc"></x-card-criar-docs>
     </div>
 </div>

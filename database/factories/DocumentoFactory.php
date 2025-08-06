@@ -18,7 +18,8 @@ class DocumentoFactory extends Factory
     {
         return [
             'tipo' => fake()->word(),
-            'url' => fake()->unique()->filePath()
+            'url' => fake()->unique()->filePath(),
+            'nome_arquivo' => fake()->word()
         ];
     }
 }

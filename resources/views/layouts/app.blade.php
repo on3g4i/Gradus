@@ -54,8 +54,6 @@
             @if ($sideBar)
                 <x-side_bar_sb />
             @endif
-
-
             <!-- Content Wrapper -->
             <div id="content-wrapper" class="d-flex flex-column mt-5">
                 <main id="content" {!! $attributes->merge() !!}>
@@ -67,7 +65,6 @@
                     </div>
                 </main>
             </div>
-
         </div>
     </div>
     @if ($sideBar)

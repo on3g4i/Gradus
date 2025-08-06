@@ -4,13 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Documento;
 use App\Models\Tcc;
-use App\Models\User;
-use Barryvdh\DomPDF\Facade\Pdf;
-use Exception;
 use Gate;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
-use function PHPUnit\Framework\isNull;
+
+use Illuminate\Validation\Rule;
+
+use Validator;
 class DocumentoController extends Controller
 {
     /**
@@ -31,41 +31,48 @@ class DocumentoController extends Controller
         }
         return view('documents.documentos', ['documentos' => $documentos]);
     }
-    public function createTermo(Tcc $tcc)
+
+    /*  public function create(Request $request, Tcc $tcc)
+     {
+         Gate::authorize('can-edit', $tcc);
+         $request = Validator::make(
+             $request->all(),
+             ['type' => ['required', Rule::in(['termo', 'banca', 'defesa'])]],
+             [
+                 'required' => 'Por favor, selecione um tipo de documento a ser criado',
+                 'type.in' => 'O valor escolhido é inválido'
+             ]
+         )->validate();
+
+         return view("documents." . $request['type'], ['tcc' => $tcc, 'usuario' => Auth::user()]);
+
+     } */
+    public function tipo(Tcc $tcc)
     {
         Gate::authorize('can-edit', $tcc);
-        return view('documents.termo', ['tcc' => $tcc, 'usuario' => Auth::user()]);
-    }
-    public function storeTermo(Request $request, Tcc $tcc)
-    {
-        // Verificar os dados de usuário no sistema
-        //Adicionar ao vetor de erros, caso o nome do professor não seja o do sistema, ou caso o aluno não seja o aluno do tcc
-        $user = Auth::user();
-        $request = $request->validate([
-            'nome_professor' => 'max:100',
-            'nome_aluno' => 'max:100'
-        ], );
-
-        return $this->store('documents.termo', 'Termo de aceite do Orientador', ['usuario' => $user, 'tcc' => $tcc], $tcc);
+        return view('documents.tipo', ['tcc' => $tcc]);
     }
 
-
-    public function store($view, $tipo, array $attributes, Tcc $tcc)
+    public function store(Request $request, Tcc $tcc)
     {
-        $pdf = Pdf::loadView($view, $attributes);
-        $user = Auth::user();
-        $documento = array(
-            'tipo' => $tipo,
-            'url' => 'C:/Teste/Ola',
-            'tcc_id' => $tcc->id,
-            'autor_id' => $user->id
-        );
-        $documento = Documento::create($documento);
-        return $pdf->stream();
+        $valid = Validator::make($request->all(), ['nome' => 'required'], ['required' => 'Defina o nome do documento'])->validate();
+        $tcc = $tcc->id;
+        $autor = Auth::user()->id;
+
+        $documento = ['tipo' => 'Tipo qualquer', 'nome_arquivo' => $valid['nome'], 'url' => 'teste/som', 'tcc_id' => $tcc, 'autor_id' => $autor];
+        Documento::create($documento);
+        return to_route('documentos.index');
     }
-    public function save(Documento $documento)
-    {
 
+    public function show(Documento $documento)
+    {
+        return '';
+    }
+    public function baixar(Documento $documento)
+    {
+        // Eu vou chamar o dado
+        // Eu vou pegar o dado pela URL
+        // A partir dessa url, eu recupero o documento
     }
 
     /**
@@ -76,28 +83,27 @@ class DocumentoController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Documento $documento)
-    {
-        //
-    }
+    /*  public function edit(Documento $documento)
+     {
+         //
+     } */
 
     /**
      * Update the specified resource in storage.
-     */
-    public function update(Request $request, Documento $documento)
-    {
-        //
-    }
+     *//* 
+public function update(Request $request, Documento $documento)
+{
+//
+} */
 
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(Documento $documento)
     {
-        //
-    }
-    public function selectTipo(Request $request): void
-    {
-
+        Gate::authorize('can-edit-document', $documento);
+        //Deleta o documento com softDeletes
+        $documento->delete();
+        return to_route('documentos.index');
     }
 }

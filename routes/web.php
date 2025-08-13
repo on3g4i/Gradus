@@ -4,6 +4,7 @@ use App\Http\Controllers\DocController;
 use App\Http\Controllers\DocumentoController;
 use App\Http\Controllers\TccController;
 use App\Models\Tcc;
+use FontLib\Table\Type\name;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -24,8 +25,13 @@ Route::middleware([
         Route::post('/documentos/create/{tcc}', 'create')->name('documentos.create');
         Route::post('/documentos/{tcc}', 'store')->name('documentos.store');
         Route::get('/documentos/tipo/{tcc}', 'tipo')->name('tipos');
+        Route::get('/documentos/upload/{tcc}', 'create')->name('salvar');
+        Route::post('/documentos/upload/{tcc}', 'store')->name('upload');
+        Route::get('/documentos/{documento}', 'baixar')->name('baixar');
         Route::delete('/documentos/{documento}', 'destroy')->name('documentos.delete');
     });
+
+
     Route::get('/documentos/termo/{tcc}', function (Tcc $tcc) {
         Gate::authorize('can-edit', $tcc);
         return view('documents.termo', ['usuario' => Auth::user(), 'tcc' => $tcc]);

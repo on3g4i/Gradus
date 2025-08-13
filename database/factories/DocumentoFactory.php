@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use Hash;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -19,7 +20,8 @@ class DocumentoFactory extends Factory
         return [
             'tipo' => fake()->word(),
             'url' => fake()->unique()->filePath(),
-            'nome_arquivo' => fake()->word()
+            'nome_arquivo' => fake()->word(),
+            'hash' => Hash::make('hash'),
         ];
     }
 }

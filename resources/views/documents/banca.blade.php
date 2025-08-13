@@ -1,1 +1,48 @@
-Banca
+@props(['tcc', 'usuario'])
+<x-documentos.corpo position="'start'" titulo="Composição da Banca examinadora" :rota="route('documentos.store', ['tcc' => $tcc])">
+
+    <p>
+        Aluno(a):
+        <x-documentos.dados>{{$tcc->aluno->name}}</x-documentos.dados>
+    </p>
+
+    <h1 class="h6">
+        Título do Trabalho: <x-documentos.dados>{{$tcc->nome_projeto}}</x-documentos.dados>
+    </h1>
+    <p>Professor(a) Orientador(a): <x-documentos.dados>{{$usuario->name}}</x-documentos.dados></p>
+    <p>Formato do Trabalho (artigo ou monografia):
+        <x-input type="text" class="h-10" />
+    </p>
+
+    <h2 class="h5 my-5 font-bold">Banca Examinadora:</h2>
+
+    <ul class="">
+
+        <li>
+            Nome e email:
+        </li>
+        <li>
+            Nome e email:
+        </li>
+        <li>
+            Nome e email:
+        </li>
+    </ul>
+    <h2 class="h5 my-5 font-bold">
+        Defesa do Trabalho:
+    </h2>
+
+    Data: ____/ ____/ ____ Horário: ___________
+
+
+
+    <x-slot:assinatura>
+
+        <x-documentos.assinatura>
+            Professor Orientador(a)
+        </x-documentos.assinatura>
+
+
+    </x-slot:assinatura>
+
+</x-documentos.corpo>

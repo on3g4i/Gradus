@@ -1,5 +1,5 @@
 <div class="text-center ">
-    <canvas class="border-b">
+    <canvas class="border-b" id="assinatura">
     </canvas>
     {{$slot}}
 </div>

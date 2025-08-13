@@ -1,16 +1,20 @@
-@props(['usuario' , 'tcc'])
-<x-documentos.corpo titulo="Termo de Aceite do Orientador" :rota="route('documentos.store', ['tcc' => $tcc])">
+@props(['usuario', 'tcc'])
+<x-documentos.corpo position="start" titulo="Termo de Aceite do Orientador" :rota="route('documentos.store', ['tcc' => $tcc])">
 
-    Eu, Professor(a) <span class="h-5 m-1">{{$usuario->name}}</span>, do Curso de Ciência da
+    Eu, Professor(a) <x-documentos.dados class="h-5 m-1">{{$usuario->name}}</x-documentos.dados>, do Curso de Ciência da
     Computação, do IFMG-Campus
-    Formiga, aceito orientar o trabalho do(a) aluno(a) <span class="h-5 m-1">{{$tcc->aluno->name}} </span>. Declaro ter
+    Formiga, aceito orientar o trabalho do(a) aluno(a) <x-documentos.dados class="h-5 m-1">{{$tcc->aluno->name}} </x-documentos.dados>. Declaro ter
     total
     conhecimento das normas de realização de trabalhos científicos, segundo o Regulamento de TCC vigente. Declaro
     ainda estar ciente do conteúdo do anteprojeto ora apresentado.
 
+    <x-slot:assinatura>
 
-    <x-documentos.assinatura>
-        Assinatura do Orientador(a)
-    </x-documentos.assinatura>
+        <x-documentos.assinatura>
+            Assinatura do Orientador(a)
+        </x-documentos.assinatura>
+       
+
+    </x-slot:assinatura>
 
 </x-documentos.corpo>

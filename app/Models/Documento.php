@@ -15,7 +15,8 @@ class Documento extends Model
     'autor_id',
     'url',
     'tcc_id',
-    'nome_arquivo'
+    'nome_arquivo',
+    'hash'
   ];
   public function tcc()
   {

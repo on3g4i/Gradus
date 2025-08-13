@@ -2,15 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\DocumentoRequest;
 use App\Models\Documento;
 use App\Models\Tcc;
 use Gate;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Http\Request;
-
-use Illuminate\Validation\Rule;
-
-use Validator;
+use \Illuminate\Support\Facades\Storage;
 class DocumentoController extends Controller
 {
     /**
@@ -32,76 +29,56 @@ class DocumentoController extends Controller
         return view('documents.documentos', ['documentos' => $documentos]);
     }
 
-    /*  public function create(Request $request, Tcc $tcc)
-     {
-         Gate::authorize('can-edit', $tcc);
-         $request = Validator::make(
-             $request->all(),
-             ['type' => ['required', Rule::in(['termo', 'banca', 'defesa'])]],
-             [
-                 'required' => 'Por favor, selecione um tipo de documento a ser criado',
-                 'type.in' => 'O valor escolhido é inválido'
-             ]
-         )->validate();
 
-         return view("documents." . $request['type'], ['tcc' => $tcc, 'usuario' => Auth::user()]);
-
-     } */
     public function tipo(Tcc $tcc)
     {
         Gate::authorize('can-edit', $tcc);
         return view('documents.tipo', ['tcc' => $tcc]);
     }
-
-    public function store(Request $request, Tcc $tcc)
+    public function create(Tcc $tcc)
     {
-        $valid = Validator::make($request->all(), ['nome' => 'required'], ['required' => 'Defina o nome do documento'])->validate();
-        $tcc = $tcc->id;
-        $autor = Auth::user()->id;
+        Gate::authorize('can-edit', ['tcc' => $tcc]);
+        return view('documents.salvar', ['tcc' => $tcc, 'usuario' => Auth::user()]);
+    }
+    public function store(DocumentoRequest $request, Tcc $tcc)
+    {
+        $file = $request->file('file');
+        $name = $file->hashName();
+        $upload = Storage::put("documentos/", $file);
+        Documento::create(
+            [
+                'hash' => "{$name}",
+                'tipo' => $request['tipo'],
+                'nome_arquivo' => $file->getClientOriginalName(),
+                'url' => Storage::url("documentos/{$name}"),
+                'autor_id' => $tcc->orientador->id,
+                'tcc_id' => $tcc->id,
 
-        $documento = ['tipo' => 'Tipo qualquer', 'nome_arquivo' => $valid['nome'], 'url' => 'teste/som', 'tcc_id' => $tcc, 'autor_id' => $autor];
-        Documento::create($documento);
-        return to_route('documentos.index');
+            ]
+        );
+        return redirect()->back();
     }
 
-    public function show(Documento $documento)
-    {
-        return '';
-    }
+
     public function baixar(Documento $documento)
     {
-        // Eu vou chamar o dado
-        // Eu vou pegar o dado pela URL
-        // A partir dessa url, eu recupero o documento
+        //Autoriza à editar o documento
+        Gate::authorize('can-edit-document', $documento);
+        //Retorna o arquivo;
+        return Storage::download('documentos' . '/' . $documento->hash);
+
     }
 
-    /**
-     * Display the specified resource.
-     */
 
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    /*  public function edit(Documento $documento)
-     {
-         //
-     } */
-
-    /**
-     * Update the specified resource in storage.
-     *//* 
-public function update(Request $request, Documento $documento)
-{
-//
-} */
 
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(Documento $documento)
     {
+        //Autoriza à editar o documento
         Gate::authorize('can-edit-document', $documento);
+        Storage::delete('documentos' . '/' . $documento->hash);
         //Deleta o documento com softDeletes
         $documento->delete();
         return to_route('documentos.index');

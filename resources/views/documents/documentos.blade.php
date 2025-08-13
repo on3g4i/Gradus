@@ -4,7 +4,7 @@
     <div class="p-5 grid gap-3">
 
         @forelse ($documentos as $tcc)
-            <x-card-docs :tcc="$tcc" />
+            <x-documentos.card-docs :tcc="$tcc" />
         @empty
             <p>Não Há Tcc's</p>
         @endforelse

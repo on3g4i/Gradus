@@ -1,10 +1,10 @@
-@props(['titulo', 'assinatura', 'rota', 'position' => 'center'])
+@props(['titulo', 'assinatura', 'position' => 'center'])
 
 <x-app-layout class="text-white" title="Termo de Aceite">
 
     <div class="p-5 dark:bg-gray-800 rounded mt-10 flex flex-col gap-5" id='documento'>
         <x-documentos.cabecalho />
-        <div {{$attributes->merge(['class' => 'px-2 flex flex-col items-' . $position . ' m-9'])}}>
+        <div id="data" {{$attributes->merge(['class' => 'px-2 flex flex-col items-' . $position . ' m-9'])}}>
             @isset($titulo)
                 <h3 class="uppercase text-center font-black h5">{{$titulo}}</h3>
             @endisset

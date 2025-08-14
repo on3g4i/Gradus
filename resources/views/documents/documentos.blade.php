@@ -6,9 +6,10 @@
         @forelse ($documentos as $tcc)
             <x-documentos.card-docs :tcc="$tcc" />
         @empty
-            <p>Não Há Tcc's</p>
+            <x-empty-data titulo="Nenhum Tcc Encontrado" :href="route('tcc.create')"
+                mensagem="Comece agora a criar seus Tcc's !!" botao="Crie seu primeiro Tcc" />
         @endforelse
-        
+
     </div>
     {{ $documentos->links()}}
 

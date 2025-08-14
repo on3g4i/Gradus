@@ -3,25 +3,17 @@ import SignaturePad from 'signature_pad';
 
 const assinatura = document.querySelector('canvas');
 const signaturePad = new SignaturePad(assinatura);
-function isCanvasFilled(canvas) {
-    const tempCanvas = document.createElement('canvas');
-    tempCanvas.width = canvas.width;
-    tempCanvas.height = canvas.height;
-    const tempCtx = tempCanvas.getContext('2d');
 
-    // Cria um canvas em branco para comparação
-    tempCtx.fillStyle = 'white';
-    tempCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
-
-    // Compara os dados dos pixels
-    return canvas.toDataURL() !== tempCanvas.toDataURL();
-}
 (function ($) {
     //O usuário cria o documento quando clica no botão
     $('#criarDocumento').on('click', function () {
         $('#documento').printThis({
-            afterPrint: ()=>{
-                window.location.href = '/documentos';
+            afterPrint: () => {
+                //Pega a url e transforma em um array, cujo cada dado é uma parte dessa url
+                const pathParts = window.location.pathname.split('/');
+                const docId = pathParts[pathParts.length - 1];
+                //Fácil de pegar a variável de id do tcc, maaaas, n tem mto oq fazer
+                window.location.href = '/documentos/upload/' + docId;
             }
         });
     });

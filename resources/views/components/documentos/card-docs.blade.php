@@ -14,46 +14,32 @@
                 @endphp
                 <x-card-corpo-base>
                     <div class="text-center">
-                        <i class="fa-solid fa-file-pdf fa-xl" style="color: red"></i>
+                        <i class="fa-solid fa-file-pdf fa-xl text-red-600"></i>
                         <p>{{$documento->tipo}}</p>
                     </div>
                     <div class="flex justify-around">
                         <a href="{!!route('baixar', ['documento' => $documento])!!}"><i
-                                class="fa-solid fa-download"></i></a>
+                                class="fa-solid fa-download text-indigo-500"></i></a>
                         <form action="{!!route('documentos.delete', ['documento' => $documento])!!}" method="POST">
                             @method('DELETE')
                             @csrf
-                            <button type="submitp"><i class="fa-solid fa-trash"></i></a></button>
+                            <button type="submitp"><i class="fa-solid fa-trash text-indigo-500"></i></a></button>
                         </form>
                     </div>
                 </x-card-corpo-base>
             @empty
-                <div class="m-auto flex flex-col   items-center  p-6 text-center text-white">
-                    <!-- Ícone de pasta vazia -->
-                    <i class="far fa-folder fa-xl text-indigo-500 mb-6"></i>
+                <x-empty-data titulo="Nenhum arquivo Encontrado" :href="route('tipos', ['tcc' => $tcc])" mensagem="Comece agora a organizar seus documentos !!" botao="Crie seu primeiro Documento"/>
 
-                    <!-- Mensagem principal -->
-                    <h2 class="text-xl font-medium mb-2">Nenhum arquivo encontrado</h2>
-                    <p class="text-white-200 mb-6">Comece a organizar seu tcc agora mesmo!</p>
-
-                    <!-- Botão de ação -->
-                    <a href="{!!route('tipos', ['tcc' => $tcc])!!}">
-                        <x-button class="gap-2">
-                            <i class="fa-solid fa-circle-plus"></i>
-                            Criar primeiro projeto
-                        </x-button>
-                    </a>
-                </div>
             @endforelse
         </div>
         <div>
             @if ($flag)
                 <x-documentos.card-criar-docs :tcc="$tcc" :route="route('tipos', ['tcc' => $tcc])">
-                    <i class="fa-solid fa-circle-plus"></i>
+                    <i class="fa-solid fa-circle-plus text-indigo-500"></i>
                     <p>Criar</p>
                 </x-documentos.card-criar-docs>
                 <x-documentos.card-criar-docs :tcc="$tcc" :route="route('salvar', ['tcc' => $tcc])">
-                    <i class="fa-solid fa-file-arrow-up"></i>
+                    <i class="fa-solid fa-file-arrow-up text-indigo-500"></i>
                     <p>Salvar</p>
                 </x-documentos.card-criar-docs>
             @endif

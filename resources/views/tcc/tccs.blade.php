@@ -1,6 +1,6 @@
 <x-app-layout title="Tcc's">
 
-   
+
     <div class="p-5 grid  gap-3 ">
         @if (!Auth::user()->isAluno())
 
@@ -9,9 +9,8 @@
 
             <x-card-sb :tcc="$item" />
         @empty
-            <p class="text-center text-lg text-gray-500 uppercase tracking-wider relative top-10 ">
-                Nenhum Tcc Encontrado
-            </p>
+            <x-empty-data titulo="Nenhum Tcc Encontrado" :href="route('tcc.create')"
+                mensagem="Comece agora a criar seus Tcc's !!" botao="Crie seu primeiro Tcc" />
         @endforelse
         <div>{{ $tccs->links() }}</div>
     </div>

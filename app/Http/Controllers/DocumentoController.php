@@ -35,6 +35,7 @@ class DocumentoController extends Controller
         Gate::authorize('can-edit', $tcc);
         return view('documents.tipo', ['tcc' => $tcc]);
     }
+   
     public function create(Tcc $tcc)
     {
         Gate::authorize('can-edit', ['tcc' => $tcc]);
@@ -56,7 +57,7 @@ class DocumentoController extends Controller
 
             ]
         );
-        return redirect()->back();
+        return to_route('documentos.index');
     }
 
 

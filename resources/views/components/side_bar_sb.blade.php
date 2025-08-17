@@ -1,7 +1,7 @@
 <ul class="navbar-nav dark:bg-gray-800 sidebar sidebar-dark accordion hidden sm:flex md:flex" id="accordionSidebar">
 
     <!-- Sidebar - Brand -->
- 
+
 
     <!-- Divider -->
 

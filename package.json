@@ -15,7 +15,7 @@
         "chart.js": "^4.5.0",
         "concurrently": "^9.0.1",
         "datatables.net-dt": "^2.3.2",
-        "jquery": "^3.7.1",
+        "jquery": "^3.5.1",
         "laravel-vite-plugin": "^1.2.0",
         "postcss": "^8.4.32",
         "sass": "^1.89.2",
@@ -24,7 +24,8 @@
         "vite": "^6.2.4"
     },
     "dependencies": {
-        "bootstrap": "^5.3.7",
+        "@popperjs/core": "^2.11.8",
+        "bootstrap": "^4.5.2",
         "popper.js": "^1.16.1"
     }
 }

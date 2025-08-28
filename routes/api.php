@@ -12,6 +12,15 @@ use Illuminate\Support\Facades\Route;
 // })->middleware('auth:sanctum');
 
 /* Rotas do Tcc */
+/*
+    MODIFICAR PARA UTILIZAR RESOURCES,
+    PARA MANTER A INTEGRIDADE DOS JSONS RETORNADOS
+
+    UserResources
+    TccResources
+    DocResources
+
+*/
 Route::get('/tcc',[TccControllerApi::class,'index'])->name('index');
 Route::get('/tcc/{id}',[TccControllerApi::class,'show'])->name('show');
 Route::get('/docs-do-tcc/{id}', [TccControllerApi::class,'tcc_docs'])->name('tcc_docs');

@@ -54,11 +54,9 @@
             @if ($sideBar)
                 <x-side_bar_sb />
             @endif
-
-
             <!-- Content Wrapper -->
             <div id="content-wrapper" class="d-flex flex-column mt-5">
-                <main id="content">
+                <main id="content" {!! $attributes->merge() !!}>
                     <div class="container-fluid">
                         @if (isset($title) && $sideBar)
                             <h1 {{$attributes->class(['h3', 'mb-0', 'text-white'])}}> {{ $title }}</h1>
@@ -67,7 +65,6 @@
                     </div>
                 </main>
             </div>
-
         </div>
     </div>
     @if ($sideBar)

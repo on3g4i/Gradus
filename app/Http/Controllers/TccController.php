@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Tcc;
 use App\Models\User;
 use Auth;
-use DB;
-use Error;
 use Gate;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -31,9 +29,7 @@ class TccController extends Controller
             $tccs = $user->tccs()->with(['aluno', 'orientador'])->paginate(2);
         }
         return view('tcc.tccs', ['tccs' => $tccs]);
-
     }
-
     /**
      * Show the form for creating a new resource.
      */
@@ -42,41 +38,37 @@ class TccController extends Controller
         Gate::authorize('can-create');
         return view('tcc.create');
     }
-
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
         //Faço as verificações dos dados passados, que vai ser o documento de termo;
-
         $valid = $request->validate([
             'nome' => 'max:100|required',
             'descricao' => 'nullable|max:255',
             'matricula' => 'required|exists:users,matricula',
             'data' => [
                 'nullable',
-                Rule::date()->after(today()),
+                Rule::date()->afterOrEqual(today()->addYear()),
             ]
-
 
         ]);
         //Crio o tcc com os dados (Sem a necessidade de criar TODOS os documentos de uma vez)
         $aluno_id = User::where('matricula', $valid['matricula'])->first()->id;
-
+        $usuario = Auth::user();
         $tcc = Tcc::create(
             [
                 'nome_projeto' => $valid['nome'],
                 'descricao' => $valid['descricao'],
-                'orientador_id' => Auth::user()->id,
+                'orientador_id' => $usuario->id,
                 'aluno_id' => $aluno_id,
                 'dia_defesa' => $valid['data']
             ]
         );
 
-
         //Redireciono para o menu de criação do termo
-        return redirect()->route('documento.termo');
+        return view('documents.termo', ['tcc' => $tcc, 'usuario' => $usuario]);
     }
 
     /**
@@ -105,8 +97,9 @@ class TccController extends Controller
     public function update(Request $request, Tcc $tcc)
     {
         $valid = $request->validate([
-            'nome' => 'max:100|nullable',
-            'descricao' => 'nullable|max:255',
+            'nome' => ['max:100', 'nullable'],
+            'descricao' => ['nullable', 'max:255'],
+            'data' => ['nullable', Rule::date()->afterOrEqual(today()->addYear())]
         ]);
         $tcc->update($valid);
         return view('tcc.show', ['tcc' => $tcc, 'nome' => $tcc->aluno->name]);
@@ -119,14 +112,7 @@ class TccController extends Controller
     {
         // Se ele pode editar
         Gate::authorize('can-edit', $tcc);
-        //Os orientadores NÃO PODEM apagar o tcc do sistema diretamente
-        if (Gate::allows('is-orientador')) {
-            $tcc->delete();
-            //O admin ss
-        } elseif (Gate::allows('is-admin')) {
-            $tcc->forceDelete();
-        }
+        $tcc->delete();
         return redirect()->route('tcc.index');
-
     }
 }

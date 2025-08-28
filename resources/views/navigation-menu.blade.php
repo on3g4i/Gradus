@@ -6,7 +6,7 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}">
-                        <x-application-mark class="block h-9 w-auto" />
+                        <div class="bg-indigo-500 size-10 rounded-circle"></div>
                     </a>
                 </div>
 
@@ -18,7 +18,7 @@
                 </div>
                 @php
                     $patterns = ['tcc.index', 'tcc.create', 'tcc.create', 'tcc.show', 'tcc.edit'];
-                    $patterns_doc = ['doc.index', 'doc.create', 'doc.create', 'doc.show', 'doc.edit'];
+                    $patterns_doc = ['documentos.index'];
                 @endphp
                 <!-- Navigation Links -->
                 <div class="hidden sm:flex sm:items-center ">
@@ -51,9 +51,7 @@
                             <x-dropdown-link href="{{ route('tcc.index') }}">
                                 {{ __("Tcc's criados por você") }}
                             </x-dropdown-link>
-                            <x-dropdown-link href="">
-                                {{ __("Documentos") }}
-                            </x-dropdown-link>
+
                             <x-dropdown-link href="{{ route('tcc.create') }}">
                                 {{ __("Criar novo Tcc") }}
                             </x-dropdown-link>
@@ -69,7 +67,7 @@
                                 class="flex items-center text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition duration-150 ease-in-out">
                                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
 
-                                    <x-nav-link :active="request()->routeIs($patterns_doc)">
+                                    <x-nav-link :active="request()->routeIs(patterns: $patterns_doc)">
                                         {{ __("Documentos") }}
                                     </x-nav-link>
                                 </div>
@@ -89,15 +87,11 @@
                                 {{ __("Documentos") }}
                             </div>
 
-                            <x-dropdown-link href="{{ route('tcc.index') }}">
-                                {{ __("Tcc's criados por você") }}
+
+                            <x-dropdown-link href="{{route('documentos.index')}}">
+                                {{ __("Ver Documentos") }}
                             </x-dropdown-link>
-                            <x-dropdown-link href="">
-                                {{ __("Documentos") }}
-                            </x-dropdown-link>
-                            <x-dropdown-link href="{{ route('tcc.create') }}">
-                                {{ __("Criar novo Tcc") }}
-                            </x-dropdown-link>
+
                         </x-slot>
                     </x-dropdown>
                 </div>
@@ -181,24 +175,26 @@
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
+                {{ 'Dashboard' }}
             </x-responsive-nav-link>
         </div>
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link href="{{ route('tcc.index') }}" :active="request()->routeIs('dashboard')">
-                {{ __("Tcc's criados por você") }}
+            <x-responsive-nav-link href="{{ route('tcc.index') }}" :active="request()->routeIs('tcc.index')">
+                {{ __("Vizualizar Tccs") }}
             </x-responsive-nav-link>
         </div>
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link href="" :active="request()->routeIs('dashboard')">
-                {{ __('Documentos') }}
+            <x-responsive-nav-link href="{{ route('tcc.create') }}" :active="request()->routeIs('tcc.create')">
+                {{ __('Criar um novo tcc') }}
             </x-responsive-nav-link>
         </div>
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link href="{{ route('tcc.create') }}" :active="request()->routeIs('dashboard')">
-                {{ __('Criar novo tcc') }}
+            <x-responsive-nav-link href="{{route('documentos.index')}}"
+                :active="request()->routeIs('documentos.index')">
+                {{ __('Ver Documentos') }}
             </x-responsive-nav-link>
         </div>
+
 
 
         <!-- Responsive Settings Options -->

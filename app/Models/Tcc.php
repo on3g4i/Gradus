@@ -19,15 +19,15 @@ class Tcc extends Model
     ];
     public function aluno()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'aluno_id');
     }
     public function orientador()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'orientador_id');
     }
     public function documentos()
     {
-        return $this->hasMany(Documento::class);
+        return $this->hasMany(Documento::class, 'tcc_id');
     }
     public function defesas()
     {

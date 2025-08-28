@@ -24,13 +24,17 @@ class CreateNewUser implements CreatesNewUsers
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => $this->passwordRules(),
+            'users' => ['required', 'in:aluno,orientador' ],
+            'matricula'=> ['required', 'min:7'],
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
-        ])->validate();
+        ],['users.in'=>'Defina um tipo do usuári'])->validate();
 
         return User::create([
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
+            'tipo_usuario'=> $input['users'],
+            'matricula'=> $input['matricula']   
         ]);
     }
 }

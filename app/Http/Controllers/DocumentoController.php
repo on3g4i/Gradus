@@ -2,64 +2,86 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\DocumentoRequest;
 use App\Models\Documento;
 use App\Models\Tcc;
-use Illuminate\Http\Request;
+use Gate;
+use Illuminate\Support\Facades\Auth;
+use \Illuminate\Support\Facades\Storage;
 class DocumentoController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-  
+
     /**
      * Store a newly created resource in storage.
      */
     public function index()
     {
-      $documentos = Documento::with('tcc.aluno')->groupBy(['user.id'])->get();  
-      return view('documents.documentos', ['doc'=>$documentos]);
-    }
-    public function createTermo(Request $request, Tcc $tcc)
-    {
-        //Crio o documento
-        //Salvo ele no banco de dados
-        //Crio o pdf usando a view que eu criei
-        //Coloco ele no storage do laravel
-        //Envio para o admin via email ?
-        $valid = $request->validate();
-        //Para dar o commit certo
-        
+        $user = Auth::user();
+        if (Gate::allows('is-admin')) {
+            //Ver todos os documentos, inclusive os deletados
+            $documentos = Tcc::with(['documentos'])->withTrashed()->paginate(2);
+        } else {
+            $documentos = $user->tccs()->with(['documentos'])->paginate(2);
+        }
+        return view('documents.documentos', ['documentos' => $documentos]);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Documento $documento)
+
+    public function tipo(Tcc $tcc)
     {
+        Gate::authorize('can-edit', $tcc);
+        return view('documents.tipo', ['tcc' => $tcc]);
+    }
+
+    public function create(Tcc $tcc)
+    {
+        Gate::authorize('can-edit', ['tcc' => $tcc]);
+        return view('documents.salvar', ['tcc' => $tcc, 'usuario' => Auth::user()]);
+    }
+    public function store(DocumentoRequest $request, Tcc $tcc)
+    {
+        $file = $request->file('file');
+        $name = $file->hashName();
+        $upload = Storage::put("documentos/", $file);
+        Documento::create(
+            [
+                'hash' => "{$name}",
+                'tipo' => $request['tipo'],
+                'nome_arquivo' => $file->getClientOriginalName(),
+                'url' => Storage::url("documentos/{$name}"),
+                'autor_id' => $tcc->orientador->id,
+                'tcc_id' => $tcc->id,
+
+            ]
+        );
+        return to_route('documentos.index');
+    }
+
+
+    public function baixar(Documento $documento)
+    {
+        //Autoriza à manipular o documento
+        Gate::authorize('can-edit-document', $documento);
+        //Retorna o arquivo;
+        return Storage::download('documentos' . '/' . $documento->hash);
 
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Documento $documento)
-    {
-        //
-    }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Documento $documento)
-    {
-        //
-    }
 
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(Documento $documento)
     {
-        //
+        //Autoriza à manipular o documento
+        Gate::authorize('can-edit-document', $documento);
+        Storage::delete('documentos/'. $documento->hash);
+        //Deleta o documento com softDeletes
+        $documento->delete();
+        return to_route('documentos.index');
     }
 }

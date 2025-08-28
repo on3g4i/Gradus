@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 
+use App\Models\Documento;
 use App\Models\Tcc;
 use App\Models\User;
 use Auth;
@@ -49,18 +50,31 @@ class AppServiceProvider extends ServiceProvider
         });
         Gate::define('can-edit', function (User $user, Tcc $tcc) {
             Gate::authorize('see-tcc', $tcc);
+            return (!$user->isAluno());
+
+        });
+        Gate::define('can-create', function (User $user) {
             if (!$user->isAluno()) {
                 return true;
             } else {
                 return false;
             }
         });
-        Gate::define('can-create', function (User $user) {
-                if (!$user->isAluno()) {
-                return true;
-            } else {
+        Gate::define('can-edit-document', function (User $user, Documento $documento) {
+            if ($user->isAluno()) {
                 return false;
+            } else {
+                if ($user->isAdmin()) {
+                    return true;
+                } else {
+                    return $documento->autor->is($user);
+                }
             }
+
         });
+
+
+
+
     }
 }

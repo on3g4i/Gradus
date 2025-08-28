@@ -2,11 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\Aluno;
-use App\Models\Orientador;
 use App\Models\User;
 use Hash;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Str;
 
@@ -23,10 +20,10 @@ class UserSeeder extends Seeder
         User::firstOrCreate(
             ['email' => 'admin@escola.com'],
             [
-                'name' => 'Admin Principal',
+                'name' => 'Maria Thereza',
                 'tipo_usuario' => 'admin',
                 'password' => Hash::make('senha123'),
-                
+
 
             ]
         );

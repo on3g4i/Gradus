@@ -29,7 +29,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'matricula'
+        'matricula',
+        'tipo_usuario'
     ];
 
     /**

@@ -6,7 +6,7 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}">
-                        <x-application-mark class="block h-9 w-auto" />
+                        <div class="bg-indigo-500 size-10 rounded-circle"></div>
                     </a>
                 </div>
 
@@ -18,7 +18,7 @@
                 </div>
                 @php
                     $patterns = ['tcc.index', 'tcc.create', 'tcc.create', 'tcc.show', 'tcc.edit'];
-                    $patterns_doc = ['doc.index', 'doc.create', 'doc.create', 'doc.show', 'doc.edit'];
+                    $patterns_doc = ['documentos.index'];
                 @endphp
                 <!-- Navigation Links -->
                 <div class="hidden sm:flex sm:items-center ">
@@ -67,7 +67,7 @@
                                 class="flex items-center text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none transition duration-150 ease-in-out">
                                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
 
-                                    <x-nav-link :active="request()->routeIs($patterns_doc)">
+                                    <x-nav-link :active="request()->routeIs(patterns: $patterns_doc)">
                                         {{ __("Documentos") }}
                                     </x-nav-link>
                                 </div>

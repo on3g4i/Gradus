@@ -1,9 +1,8 @@
 <ul class="navbar-nav dark:bg-gray-800 sidebar sidebar-dark accordion hidden sm:flex md:flex" id="accordionSidebar">
 
-    <!-- Sidebar - Brand -->
 
 
-    <!-- Divider -->
+
 
     <!-- Nav Item - Dashboard -->
     <li class="nav-item">
@@ -17,7 +16,7 @@
 
     <!-- Heading -->
     <div class="sidebar-heading">
-        Interface
+        Tcc's
     </div>
 
     <!-- Nav Item - Pages Collapse Menu -->
@@ -34,17 +33,19 @@
         </div>
     </li>
 
+
+
     <!-- Nav Item - Utilities Collapse Menu -->
     <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
-            aria-expanded="true" aria-controls="collapseUtilities">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true"
+            aria-controls="collapseUtilities">
             <i class="fas fa-fw fa-chart-area"></i>
             <span>Tcc's</span>
         </a>
-        <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+        <div id="collapseThree" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{ route('tcc.index')}}">Ver Tcc's</a>
                 <a class="collapse-item" href="{{ route('tcc.create')}}">Criar Tcc</a>
+                <a class="collapse-item" href="{{ route('tcc.index')}}">Verificar Tcc's</a>
             </div>
         </div>
     </li>
@@ -60,6 +61,25 @@
     <!-- Divider -->
     <hr class="sidebar-divider d-none d-md-block">
 
+    @if (Auth::user()->isAdmin())
+        <div class="sidebar-heading">
+            Gerenciar Usuários
+        </div>
+
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
+                aria-expanded="true" aria-controls="collapseUtilities">
+                <i class="fa-solid fa-user-group"></i>
+                 <span> Usuários </span>
+            </a>
+            <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" href="{{ route('register')}}">Criar Usuário</a>
+                    <a class="collapse-item" href="{{ route('admin.index')}}">Verificar Usuários</a>
+                </div>
+            </div>
+        </li>
+    @endif
     <!-- Sidebar Toggler (Sidebar) -->
     <div class="text-center d-none d-md-inline">
         <button class="rounded-circle border-0" id="sidebarToggle"></button>

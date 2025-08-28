@@ -35,7 +35,7 @@ class DocumentoController extends Controller
         Gate::authorize('can-edit', $tcc);
         return view('documents.tipo', ['tcc' => $tcc]);
     }
-   
+
     public function create(Tcc $tcc)
     {
         Gate::authorize('can-edit', ['tcc' => $tcc]);
@@ -63,7 +63,7 @@ class DocumentoController extends Controller
 
     public function baixar(Documento $documento)
     {
-        //Autoriza à editar o documento
+        //Autoriza à manipular o documento
         Gate::authorize('can-edit-document', $documento);
         //Retorna o arquivo;
         return Storage::download('documentos' . '/' . $documento->hash);
@@ -77,9 +77,9 @@ class DocumentoController extends Controller
      */
     public function destroy(Documento $documento)
     {
-        //Autoriza à editar o documento
+        //Autoriza à manipular o documento
         Gate::authorize('can-edit-document', $documento);
-        Storage::delete('documentos' . '/' . $documento->hash);
+        Storage::delete('documentos/'. $documento->hash);
         //Deleta o documento com softDeletes
         $documento->delete();
         return to_route('documentos.index');

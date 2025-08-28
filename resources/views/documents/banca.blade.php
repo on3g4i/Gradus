@@ -1,3 +1,20 @@
+@php
+    function formatarDataTimestamp($timestamp)
+    {
+        // Converte o timestamp para objeto DateTime
+        $data = new DateTime($timestamp);
+
+        // Extrai os componentes da data
+        $dia = $data->format('d');
+        $mes = $data->format('m');
+        $ano = $data->format('Y');
+        $horas = $data->format('H');
+        $minutos = $data->format('i');
+
+        // Retorna a string formatada
+        return "Data: $dia/$mes/$ano Horário: $horas:$minutos";
+    }
+@endphp
 @props(['tcc', 'usuario'])
 <x-documentos.corpo position="'start'" titulo="Composição da Banca examinadora" :rota="route('documentos.store', ['tcc' => $tcc])">
 
@@ -32,7 +49,7 @@
         Defesa do Trabalho:
     </h2>
 
-    Data: ____/ ____/ ____ Horário: ___________
+    <p> {{formatarDataTimestamp($tcc->dia_defesa)}} </p>
 
 
 

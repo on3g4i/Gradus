@@ -1,4 +1,4 @@
-<h1 class="flex gap-2 p-2 border rounded items-center justify-around ">
+<h1 class="flex gap-2 p-2 border border-black rounded items-center justify-around ">
         <div>
             <img src="{{asset('build/assets/images/ifmg_image.png')}}" alt="ifmg_logo" class="w-50">
         </div>

@@ -28,6 +28,7 @@
         "bootstrap": "^4.5.2",
         "popper.js": "^1.16.1",
         "print-this": "^2.0.0",
-        "signature_pad": "^5.0.10"
+        "signature_pad": "^5.0.10",
+        "sweetalert2": "^11.22.5"
     }
 }

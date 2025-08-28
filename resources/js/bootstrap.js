@@ -5,6 +5,12 @@ console.log($.fn.jquery);
 
 import 'bootstrap';
 
+import Swal from 'sweetalert2'
+window.Swal = Swal;
+
+import SignaturePad from 'signature_pad';
+window.SignaturePad = SignaturePad;
+
 import axios from 'axios';
 window.axios = axios;
 

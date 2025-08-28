@@ -6,8 +6,20 @@
 
         @endif
         @forelse ($tccs as $item)
-
-            <x-card-sb :tcc="$item" />
+            <x-card-sb :tcc="$item" :delete="route('tcc.destroy', ['tcc' => $item])" :edit="route('tcc.edit', ['tcc' => $item])" :show="route('tcc.show', ['tcc' => $item])">
+                <div class="col mr-2 flex flex-col gap-3">
+                    <div>
+                        <h1 class="text-xs font-weight-bold  uppercase mb-1 ">
+                            Aluno: {{$item->aluno->name}}
+                        </h1>
+                        <h1 class="text-xs font-weight-bold  uppercase mb-1 ">
+                            Orientador: {{$item->orientador->name}}
+                        </h1>
+                    </div>
+                    <h2 class="h6 mb-0 text-gray-300">Nome do projeto: {{$item->nome_projeto}}</h2>
+                    <h3 class="h6 mb-0 text-gray-300">Descrição: {{$item->descricao}}</h3>
+                </div>
+            </x-card-sb>
         @empty
             <x-empty-data titulo="Nenhum Tcc Encontrado" :href="route('tcc.create')"
                 mensagem="Comece agora a criar seus Tcc's !!" botao="Crie seu primeiro Tcc" />

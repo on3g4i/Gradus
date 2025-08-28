@@ -1,55 +1,54 @@
-@props(['tcc'])
+@props(['tcc', 'delete', 'edit', 'show'])
 
 <div class="flex flex-col">
     <div class=" justify-end gap-3 hidden sm:flex">
 
         @if (!Auth::user()->isAluno())
             <div class="self-end">
-                <form action="{{route('tcc.destroy', ['tcc' => $tcc])}}" method="POST">
+                @if (isset($delete))
+                   <form action="{{$delete}}" method="POST">
                     @csrf
                     @method('DELETE')
                     <x-botoes-card type="submit" class="botao">
                         <i class="fa-solid fa-eraser"></i>
                         Deletar
                     </x-botoes-card>
-                </form>
+                </form>       
+                @endif
+             
             </div>
             <div class="self-end">
-
-                <x-link-card href="{{route('tcc.edit', ['tcc' => $tcc])}}" class="botao" >
+                @isset($edit)
+                  <x-link-card href="{{$edit}}" class="botao">
                     <i class="fa fa-pencil " aria-hidden="true"></i>
                     Editar
-                </x-link-card>
+                </x-link-card>      
+                @endisset
+              
             </div>
         @endif
         <div class="self-end ">
-            <x-link-card href="{{route('tcc.show', ['tcc' => $tcc])}}" class="botao">
+            @isset($show)
+            <x-link-card href="{{$show}}" class="botao">
                 <i class="fa fa-eye " aria-hidden="true"></i>
                 Vizualizar
-            </x-link-card>
+            </x-link-card>     
+            @endisset
+           
         </div>
     </div>
     <div class="rounded rounded-tr-none dark:bg-gray-800 text-white py-2">
         <div class="card-body">
             <div class="row no-gutters align-items-center">
-                <div class="col mr-2 flex flex-col gap-3">
-                    <div>
-                        <h1 class="text-xs font-weight-bold  uppercase mb-1 ">
-                            Aluno :{{$tcc->aluno->name}}
-                        </h1>
-                        <h1 class="text-xs font-weight-bold  uppercase mb-1 ">
-                            Orientador :{{$tcc->orientador->name}}
-                        </h1>
-                    </div>
-                    <h2 class="h6 mb-0 text-gray-300">Nome do projeto: {{$tcc->nome_projeto}}</h2>
-                    <h3 class="h6 mb-0 text-gray-300">Descrição: {{$tcc->descricao}}</h3>
-                </div>
+                {{$slot}}
             </div>
         </div>
         <div class="gap-1  flex sm:hidden justify-end">
 
             @if (!Auth::user()->isAluno())
-                <form action="{{route('tcc.destroy', ['tcc' => $tcc])}}" method="POST">
+
+            @if (isset($delete))
+                 <form action="{{$delete}}" method="POST">
                     @csrf
                     @method('DELETE')
                     <button class="font-semibold text-xs text-red-500 p-3 block size-fit" type="submit">
@@ -57,20 +56,27 @@
                         Deletar
                     </button>
                 </form>
+            @endif
+               
                 <div class="self-end">
+                    @if (isset($edit))
+                        <a class=" text-xs text-green-500 p-3 block size-fit" href="{{$edit}}">
+                            <i class="fa fa-pencil " aria-hidden="true"></i>
+                            Editar
+                        </a>
+                    @endif
 
-                    <a class=" text-xs text-green-500 p-3 block size-fit" href="{{route('tcc.edit', ['tcc' => $tcc])}}">
-                        <i class="fa fa-pencil " aria-hidden="true"></i>
-                        Editar
-                    </a>
                 </div>
 
             @endif
             <div class="self-end">
-                <a class="text-xs text-blue-500 p-3  block size-fit" href="{{route('tcc.show', ['tcc' => $tcc])}}">
-                    <i class="fa fa-eye " aria-hidden="true"></i>
-                    Vizualizar
-                </a>
+                @if (isset($show))
+                    <a class="text-xs text-blue-500 p-3  block size-fit" href="{{$show}}">
+                        <i class="fa fa-eye " aria-hidden="true"></i>
+                        Vizualizar
+                    </a>
+                @endif
+
             </div>
         </div>
     </div>

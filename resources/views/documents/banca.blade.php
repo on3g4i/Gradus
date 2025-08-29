@@ -28,7 +28,7 @@
     </h1>
     <p>Professor(a) Orientador(a): <x-documentos.dados>{{$usuario->name}}</x-documentos.dados></p>
     <p>Formato do Trabalho (artigo ou monografia):
-        <x-input type="text" class="h-10" />
+        <x-documentos.input id="formato" type="text" class="h-10" />
     </p>
 
     <h2 class="h5 my-5 font-bold">Banca Examinadora:</h2>
@@ -36,13 +36,16 @@
     <ul class="">
 
         <li>
-            Nome e email:
+            Nome e email: <x-documentos.input id="formato" type="text" class="h-10" />
+
         </li>
         <li>
-            Nome e email:
+            Nome e email: <x-documentos.input id="formato" type="text" class="h-10" />
+
         </li>
         <li>
-            Nome e email:
+            Nome e email: <x-documentos.input id="formato" type="text" class="h-10" />
+
         </li>
     </ul>
     <h2 class="h5 my-5 font-bold">

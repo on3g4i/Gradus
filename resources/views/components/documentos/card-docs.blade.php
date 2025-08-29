@@ -1,8 +1,9 @@
 @props(['tcc'])
-
+{{--Card para expor dados--}}
 <div class="rounded rounded-tr-none dark:bg-gray-800 text-white p-3 flex flex-col">
     <h1 class="h5">Nome do projeto: {{$tcc->nome_projeto}}</h1>
     <h2 class="h6">Aluno: {{$tcc->aluno->name}}</h2>
+
     <div class="p-3 flex gap-2 items-center justify-center">
         <div class="flex gap-2">
             @php
@@ -28,7 +29,8 @@
                     </div>
                 </x-card-corpo-base>
             @empty
-                <x-empty-data titulo="Nenhum arquivo Encontrado" :href="route('tipos', ['tcc' => $tcc])" mensagem="Comece agora a organizar seus documentos !!" botao="Crie seu primeiro Documento"/>
+                <x-empty-data titulo="Nenhum arquivo Encontrado" :href="route('tipos', ['tcc' => $tcc])"
+                    mensagem="Comece agora a organizar seus documentos !!" botao="Crie seu primeiro Documento" />
 
             @endforelse
         </div>
@@ -46,4 +48,6 @@
 
         </div>
     </div>
+    <h2 class="h6 self-end font-bold">Orientador: {{$tcc->orientador->name}}</h2>
+    
 </div>

@@ -1,12 +1,14 @@
 <x-app-layout title="Tcc's">
 
+    <x-search-bar :action="route('tcc.index')"/>
 
     <div class="p-5 grid  gap-3 ">
+
         @if (!Auth::user()->isAluno())
 
         @endif
         @forelse ($tccs as $item)
-            <x-card-sb :tcc="$item" :delete="route('tcc.destroy', ['tcc' => $item])" :edit="route('tcc.edit', ['tcc' => $item])" :show="route('tcc.show', ['tcc' => $item])">
+            <x-card-sb :tcc="$item" :delete="route('tcc.destroy', ['tcc' => $item])" :edit="route('tcc.edit', ['tcc' => $item])" >
                 <div class="col mr-2 flex flex-col gap-3">
                     <div>
                         <h1 class="text-xs font-weight-bold  uppercase mb-1 ">

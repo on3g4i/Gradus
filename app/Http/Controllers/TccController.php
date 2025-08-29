@@ -19,12 +19,13 @@ class TccController extends Controller
      * Display a listing of the resource.
      */
 
-    public function index()
+    public function index(Request $request)
     {
         $user = Auth::user();
+        
         if (Gate::allows('is-admin')) {
             //Ver todos os documentos, inclusive os deletados
-            $tccs = Tcc::with(['aluno', 'orientador'])->withTrashed()->paginate(2);
+            $tccs = Tcc::with(['aluno', 'orientador'])->paginate(2);
         } else {
             $tccs = $user->tccs()->with(['aluno', 'orientador'])->paginate(2);
         }
@@ -68,7 +69,7 @@ class TccController extends Controller
         );
 
         //Redireciono para o menu de criação do termo
-        return view('documents.termo', ['tcc' => $tcc, 'usuario' => $usuario]);
+        return to_route('termo', ['tcc' => $tcc, 'usuario' => $usuario]);
     }
 
     /**

@@ -15,6 +15,34 @@ class TccControllerApi extends Controller
      * Display a listing of the resource.
      */
 
+    public function dataWordCloud(){
+        $tccs = Tcc::all();
+        
+        #Pego os textos de todos os tccs
+        $texto = strtolower($tccs->pluck('descricao')->implode(' '));
+        
+        #Retiro pontuacoes e quebra de linhas
+        $texto = preg_replace('/[^\p{L}\p{N}\s]/u', '', $texto);
+        
+        $palavras = explode(' ', $texto);
+
+        #Palavras desnecessarias para o texto, e que irao me atrapalhar na busca
+        $palavrasDesnecessarias = ['de', 'da', 'do', 'a', 'o', 'em', 'para', 'com', 'que', 'e'];
+
+        #Filtrando as palavras desnecessarias
+        $palavras = array_filter($palavras, fn($p) => 
+            !in_array($p, $palavrasDesnecessarias) && strlen($p) > 3);
+
+        #Pego a frequencia de cada palavra
+        $frequencia = array_count_values($palavras);
+        arsort($frequencia);
+
+        #pego somente as 20 primeiras, pra dar o suficiente para o chart
+        $data = array_slice($frequencia, 0, 20, true);
+
+        return response()->json($data);
+    }
+
     public function index()
     {
         $tccs = Tcc::all();

@@ -1,3 +1,3 @@
-    <div  {{$attributes->merge(['class'=>'h-40 w-40 rounded  dark:bg-gray-900 flex flex-col  justify-around p-3 gap-2'])}}>
+<div  {{$attributes->merge(['class'=>'h-40 w-40 rounded dark:bg-gray-900 flex flex-col  justify-around p-3 gap-2'])}}>
     {{$slot}}
 </div>

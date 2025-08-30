@@ -1,7 +1,7 @@
 import 'print-this';
 
 
-const assinatura = document.querySelector('canvas');
+const assinatura = document.getElementById('assinatura');
 const signaturePad = new SignaturePad(assinatura);
 let inputs = document.querySelectorAll('#documento input')
 

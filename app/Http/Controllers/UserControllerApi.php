@@ -17,13 +17,18 @@ class UserControllerApi extends Controller
         );
 
         //Null safety, garantindo que terá alguma coisa na variavel
-        $user = User::where("email", $request->get('email'))?->first(); 
+        $user = User::with(['tccsComoAluno', 'tccsComoOrientador'])
+        ->where('email', $request->get('email'))
+        ->first();
         if ($user) {
             return response()->json(
                 [
                     'status' => 200,
-                    'user' => $user,
-                    'userTccs' => $user::tccs()->get(),
+                    'nome' => $user->name,
+                    'email' => $user->email,
+                    'tipo_user'=> $user->tipo_usuario,
+                    'matricula' => $user->matricula ?? "",
+                    'userTccs' => $user->tccs,
                 ]
             );
         }else{

@@ -9,6 +9,7 @@ use App\Models\User;
 use Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Auth;
+use function PHPUnit\Framework\isEmpty;
 class TccControllerApi extends Controller
 {
     /**
@@ -57,7 +58,7 @@ class TccControllerApi extends Controller
     {
         $tcc = Tcc::find($id);
         $docs = $tcc->documentos()->get();
-        if ($docs) {
+        if (isEmpty($docs)) {
             return response()->json([
                 "message" => "Docs do tcc pego com sucesso",
                 "response" => $docs,

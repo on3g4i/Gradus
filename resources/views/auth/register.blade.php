@@ -1,6 +1,6 @@
 <x-app-layout title="Registro de Usuários">
 
-    <x-form method="POST" action="{{ route('register') }}">
+    <x-form method="POST" action="{{ route('admin.register') }}">
         <div>
             <x-label for="name" value="{{ __('Name') }}" />
             <x-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus
@@ -14,7 +14,7 @@
         <div class="flex justify-between gap-5 items-center">
             <div class="mt-4 w-50">
                 <x-label for="matricula" value="{{ __('Num. de Matrícula') }}" />
-                <x-input id="matricula" class="block mt-1 w-full" type="num" name="matricula" :value="old('matricula')"
+                <x-input id="matricula" class="block mt-1 w-full" type="number" name="matricula" :value="old('matricula')"
                     required autocomplete="username" />
             </div>
             <div class="mt-4 w-50">

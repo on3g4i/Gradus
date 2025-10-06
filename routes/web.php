@@ -18,9 +18,9 @@ Route::middleware([
     'verified',
 ])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
-    
+
     Route::resource('tcc', TccController::class);
-    
+
     Route::controller(DocumentoController::class)->group(function () {
         Route::get('/documentos', 'index')->name('documentos.index');
         Route::post('/documentos/create/{tcc}', 'create')->name('documentos.create');
@@ -37,12 +37,12 @@ Route::middleware([
         Gate::authorize('can-edit', $tcc);
         return view('documents.termo', ['usuario' => Auth::user(), 'tcc' => $tcc]);
     })->name('termo');
-    
+
     Route::get('/documentos/banca/{tcc}', function (Tcc $tcc) {
         Gate::authorize('can-edit', $tcc);
         return view('documents.banca', ['usuario' => Auth::user(), 'tcc' => $tcc]);
     })->name('banca');
-    
+
     Route::get('/documentos/defesa/{tcc}', function (Tcc $tcc) {
         Gate::authorize('can-edit', $tcc);
         return view('documents.defesa', ['usuario' => Auth::user(), 'tcc' => $tcc]);
@@ -52,6 +52,8 @@ Route::middleware([
     Route::controller(AdminController::class)->group(
         function () {
             Route::get('/admin/usuarios', 'index')->name('admin.index');
+            Route::get('/admin/register', 'create')->name('admin.create');
+            Route::post('/admin/register', 'store')->name('admin.register');
 
         }
     );

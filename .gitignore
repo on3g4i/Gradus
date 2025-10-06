@@ -17,8 +17,7 @@
 /public/storage
 /storage/*.key
 /storage/pail
-!/vendor/laravel/fortify/routes/routes.php
-!/vendor/laravel/fortify/src/Http/Controllers/RegisteredUserController.php
+
 /vendor
 Homestead.yaml
 npm-debug.log

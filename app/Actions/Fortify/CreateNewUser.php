@@ -27,7 +27,7 @@ class CreateNewUser implements CreatesNewUsers
             'users' => ['required', 'in:aluno,orientador' ],
             'matricula'=> ['required', 'min:7'],
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
-        ],['users.in'=>'Defina um tipo do usuári'])->validate();
+        ],['users.in'=>'Defina um tipo do usuário'])->validate();
 
         return User::create([
             'name' => $input['name'],

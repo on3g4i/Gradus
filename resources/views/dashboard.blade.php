@@ -3,28 +3,39 @@
         Colocar alguns charts,
         Mas quais?
         Gráfico de pizza
-        Mostrar a quantidade de documento??
+        Mostrar a quantidade de documento !!! BOAAAAAA
+        
+        
 -->
-        <h2 class="text-white text-xl mt-5">Tccs Próximos:</h2>
-        <div class="min-w-screen bg-black-900 flex items-center justify-center p-6">
-                @foreach ($tccs as $tcc)
-                        <div class="max-w-sm w-full bg-gray-800 rounded-2xl shadow-lg border border-gray-700 p-6 mr-5">
-                                <h2 class="text-xl font-semibold text-white mb-2">
-                                        {{$tcc->nome_projeto}}
-                                </h2>
+        @empty ($tccs->first())
+                <x-empty-data titulo="Nenhum Tcc Encontrado" :href="route('tcc.create')"
+                        mensagem="Comece agora a criar seus Tcc's !!" botao="Crie seus Tcc's" />
+        @else
+                <div class="min-w-screen  rounded flex items-center justify-center p-6 ">
+                        <x-data-card-sb title="Defesa mais próxima">
+                                {!!$tccs->first()->nome_projeto!!}
                                 <p class="text-sm text-gray-400">
-                                        Dia da defesa: <span class="text-green-400 font-medium">{{$tcc->dia_defesa}}</span>
+                                        Dia da defesa: <span
+                                                class="text-green-400 font-bold">{!!$dashboard->formatarData($tccs->first()->dia_defesa)!!}</span>
                                 </p>
+                        </x-data-card-sb>
+                </div>
+                <div class="flex dark:bg-gray-800 bg-white text-dark p-5 rounded my-2 shadow-md transition-all duration-300">
+                        <div class="w-50">
+                                <div>
+                                        <h2 class="dark:text-white text-indigo-500 text-xl font-bold mt-5">Quantidade de Tcc's
+                                        </h2>
+                                        <div class="container-fluid dark:border-white h-80 w-full">
+
+                                                <canvas id="charto" class="dark:text-white text-black"><canvas>
+
+                                        </div>
+                                </div>
                         </div>
-                @endforeach
-        </div>
-        <hr class="bg-gray-500">
-        <h2 class="text-white text-xl mt-5">Quantidade de tccs por palavra chave</h2>
-        <div class="container-fluid border-white h-80 w-full">
-                        @if ($tccs)
-                                <canvas id="charto"></canvas>
-                        @else
-                                <h2>Nenhum Tcc Adicionado ainda...</h2>
-                        @endif
-        </div>
+                </div>
+
+        @endempty
+
+
+
 </x-app-layout>

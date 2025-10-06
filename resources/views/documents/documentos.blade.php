@@ -11,7 +11,7 @@
         @endforelse
 
     </div>
-    {{ $documentos->links()}}
+    {!! $documentos->links()!!}
 
 
 </x-app-layout>

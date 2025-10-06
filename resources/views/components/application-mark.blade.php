@@ -1,1 +1,1 @@
-<img src="{{asset('build/assets/images/logo_gradius.png')}}" alt="logo_gradius" class="size-16">
+<div> <img src="{{asset('build/assets/images/gradius_logo.jpg')}}" alt="logo_gradius" class="size-16 "></div>

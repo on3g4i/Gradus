@@ -1,8 +1,8 @@
 @props(['tcc'])
 {{--Card para expor dados--}}
-<div class="rounded rounded-tr-none dark:bg-gray-800 text-white p-3 flex flex-col">
+<div class="rounded rounded-tr-none dark:bg-gray-800 bg-white shadow-md dark:text-white text-black p-3 flex flex-col">
     <h1 class="h5">Nome do projeto: {{$tcc->nome_projeto}}</h1>
-    <h2 class="h6">Aluno: {{$tcc->aluno->name}}</h2>
+    <h2 class="h6">Aluno: {!!$tcc->aluno->name!!}</h2>
 
     <div class="p-3 flex gap-2 items-center justify-center">
         <div class="flex gap-2">
@@ -16,15 +16,15 @@
                 <x-card-corpo-base>
                     <div class="text-center">
                         <i class="fa-solid fa-file-pdf fa-xl text-red-600"></i>
-                        <p>{{$documento->tipo}}</p>
+                        <p>{!!$documento->tipo!!}</p>
                     </div>
                     <div class="flex justify-around">
                         <a href="{!!route('baixar', ['documento' => $documento])!!}"><i
-                                class="fa-solid fa-download text-indigo-500"></i></a>
+                                class="fa-solid fa-download text-white-800"></i></a>
                         <form action="{!!route('documentos.delete', ['documento' => $documento])!!}" method="POST">
                             @method('DELETE')
                             @csrf
-                            <button type="submitp"><i class="fa-solid fa-trash text-indigo-500"></i></a></button>
+                            <button type="submit"><i class="fa-solid fa-trash text-white-800"></i></a></button>
                         </form>
                     </div>
                 </x-card-corpo-base>
@@ -37,17 +37,17 @@
         <div>
             @if ($flag)
                 <x-documentos.card-criar-docs :tcc="$tcc" :route="route('tipos', ['tcc' => $tcc])">
-                    <i class="fa-solid fa-circle-plus text-indigo-500"></i>
+                    <i class="fa-solid fa-circle-plus text-white-800"></i>
                     <p>Criar</p>
                 </x-documentos.card-criar-docs>
                 <x-documentos.card-criar-docs :tcc="$tcc" :route="route('salvar', ['tcc' => $tcc])">
-                    <i class="fa-solid fa-file-arrow-up text-indigo-500"></i>
+                    <i class="fa-solid fa-file-arrow-up text-white-800"></i>
                     <p>Salvar</p>
                 </x-documentos.card-criar-docs>
             @endif
 
         </div>
     </div>
-    <h2 class="h6 self-end font-bold">Orientador: {{$tcc->orientador->name}}</h2>
+    <h2 class="h6 self-end font-bold">Orientador: {!!$tcc->orientador->name!!}</h2>
     
 </div>

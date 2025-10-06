@@ -1,4 +1,4 @@
-<ul class="navbar-nav dark:bg-gray-800 sidebar sidebar-dark accordion hidden sm:flex md:flex" id="accordionSidebar">
+<ul class="navbar-nav dark:bg-gray-800 bg-indigo-500 sidebar sidebar-dark accordion hidden sm:flex md:flex transition-all duration-300" id="accordionSidebar">
 
 
 

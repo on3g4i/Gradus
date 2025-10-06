@@ -2,7 +2,11 @@ import 'print-this';
 
 
 const assinatura = document.getElementById('assinatura');
-const signaturePad = new SignaturePad(assinatura);
+if (!assinatura) {
+    console.log('Elemento de assinatura não encontrado!');
+} else {
+    const signaturePad = new SignaturePad(assinatura);
+}
 let inputs = document.querySelectorAll('#documento input')
 
 

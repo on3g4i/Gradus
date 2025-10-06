@@ -1,6 +1,6 @@
 <h1 class="flex gap-2 p-2 border border-black rounded items-center justify-around ">
         <div>
-            <img src="{{asset('build/assets/images/ifmg_image.png')}}" alt="ifmg_logo" class="w-50">
+            <img src="{{asset('build/assets/images/ifmg_logo.png')}}" alt="ifmg_logo" class="w-50">
         </div>
         <div>
             <div class="text-center font-bold">

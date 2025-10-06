@@ -1,6 +1,6 @@
 @props(['titulo', 'assinatura', 'position' => 'center'])
 
-<x-app-layout class="text-white" title="Termo de Aceite">
+<x-app-layout class="dark:text-white text-black" title="Termo de Aceite">
 
     <div class="p-5 bg-white rounded mt-10 flex flex-col gap-5 text-black mb-2" id='documento'>
         <x-documentos.cabecalho />

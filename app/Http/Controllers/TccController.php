@@ -22,7 +22,7 @@ class TccController extends Controller
     public function index(Request $request)
     {
         $user = Auth::user();
-        
+
         if (Gate::allows('is-admin')) {
             //Ver todos os documentos, inclusive os deletados
             $tccs = Tcc::with(['aluno', 'orientador'])->paginate(2);
@@ -68,8 +68,8 @@ class TccController extends Controller
             ]
         );
 
-        //Redireciono para o menu de criação do termo
-        return to_route('termo', ['tcc' => $tcc, 'usuario' => $usuario]);
+        //Redireciono para o menu de criação do termo de aceite
+        return redirect()->route('termo', ['usuario' => $usuario, 'tcc' => $tcc]);
     }
 
     /**
@@ -102,8 +102,12 @@ class TccController extends Controller
             'descricao' => ['nullable', 'max:255'],
             'data' => ['nullable', Rule::date()->afterOrEqual(today()->addYear())]
         ]);
-        $tcc->update($valid);
-        return view('tcc.show', ['tcc' => $tcc, 'nome' => $tcc->aluno->name]);
+        $tcc->update([
+            'nome_projeto' => $valid['nome'],
+            'dia_defesa' => $valid['data'],
+            'descricao' => $valid['descricao']
+        ]);
+        return redirect()->route('tcc.edit', ['tcc' => $tcc]);
     }
 
     /**

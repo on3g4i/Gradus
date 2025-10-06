@@ -4,7 +4,7 @@
 @endphp
 @props(['title' => 'Painel de Controle'])
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="">
 
 <head>
     <meta charset="utf-8">
@@ -35,16 +35,16 @@
     <x-banner />
     @livewire('navigation-menu')
 
-    <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+    <div class="min-h-screen bg-gray-200 dark:bg-gray-900">
 
         <!-- Page Heading -->
-        @if (isset($header))
+        @isset($header)
             <header class="bg-white dark:bg-gray-800 shadow">
                 <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 sm:py-3 lg:py-2">
                     {{ $header }}
                 </div>
             </header>
-        @endif
+        @endisset
 
 
 
@@ -56,10 +56,10 @@
             @endif
             <!-- Content Wrapper -->
             <div id="content-wrapper" class="d-flex flex-column mt-5">
-                <main id="content" {!! $attributes->merge() !!}>
+                <main id="content" {!! $attributes->merge(['class'=>'bg-gray-200 dark:bg-gray-900']) !!} >
                     <div class="container-fluid">
                         @if (isset($title) && $sideBar)
-                            <h1 {{$attributes->class(['h3', 'mb-0', 'text-white'])}}> {{ $title }}</h1>
+                            <h1 {{$attributes->class(['h3', 'mb-0', 'dark:text-white text-black'])}}> {{ $title }}</h1>
                         @endif
                         {{ $slot }}
                     </div>

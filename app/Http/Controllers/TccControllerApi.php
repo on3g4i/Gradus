@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use DB;
 use Illuminate\Database\Eloquent\Casts\Json;
 use Illuminate\Http\Request;
 use App\Models\Tcc;
@@ -16,22 +17,23 @@ class TccControllerApi extends Controller
      * Display a listing of the resource.
      */
 
-    public function dataWordCloud(){
+    public function dataWordCloud()
+    {
         $tccs = Tcc::all();
-        
+
         #Pego os textos de todos os tccs
         $texto = strtolower($tccs->pluck('descricao')->implode(' '));
-        
+
         #Retiro pontuacoes e quebra de linhas
         $texto = preg_replace('/[^\p{L}\p{N}\s]/u', '', $texto);
-        
+
         $palavras = explode(' ', $texto);
 
         #Palavras desnecessarias para o texto, e que irao me atrapalhar na busca
         $palavrasDesnecessarias = ['de', 'da', 'do', 'a', 'o', 'em', 'para', 'com', 'que', 'e'];
 
         #Filtrando as palavras desnecessarias
-        $palavras = array_filter($palavras, fn($p) => 
+        $palavras = array_filter($palavras, fn($p) =>
             !in_array($p, $palavrasDesnecessarias) && strlen($p) > 3);
 
         #Pego a frequencia de cada palavra
@@ -92,7 +94,9 @@ class TccControllerApi extends Controller
     //Deixando pois talvez use
     public function store(Request $request)
     {
+        //Fazer um request personalizado para os TCC'sP
         //Faço as verificações dos dados passados, que vai ser o documento de termo;
+        DB::beginTransaction();
 
         $valid = $request->validate([
             'nome' => 'max:100|required',
@@ -117,7 +121,7 @@ class TccControllerApi extends Controller
                 'dia_defesa' => $valid['data']
             ]
         );
-
+        DB::commit();
 
         //Redireciono para o menu de criação do termo
         return redirect()->route('documento.termo');
@@ -126,11 +130,11 @@ class TccControllerApi extends Controller
     /**
      * Display the specified resource.
      */
-    public function show($id)
+    public function show(Tcc $tcc)
     {
         //Por mais que haja uma gate, to garantindo que vou mandar alguma coisa com o móvel
         try {
-            $objectTcc = Tcc::find($id);
+            $objectTcc = Tcc::find($tcc->id);
             //Ele pode ver o tcc se ele tiver relacionado à ele
             Gate::authorize('see-tcc', $objectTcc);
             return response()->json([
@@ -138,6 +142,7 @@ class TccControllerApi extends Controller
                 'response' => $objectTcc,
                 'errors' => []
             ], 200);
+
         } catch (\Exception $e) {
             return response()->json([
                 'message' => "Houve um erro na busca",

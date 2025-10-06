@@ -38,7 +38,7 @@ class UserSeeder extends Seeder
                 'two_factor_secret' => null,
                 'two_factor_recovery_codes' => null,
                 'remember_token' => Str::random(10),
-                'matricula' => fake()->numerify('#######')
+                'matricula' => '0076107'
             ]
 
         );

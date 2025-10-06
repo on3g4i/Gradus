@@ -4,15 +4,15 @@
     $title = ['Termo de Aceite', 'Solicitação da defesa', 'Composição da Banca'];
     $id = 0;
 @endphp
-<x-app-layout title="Adicionar Documento" class="text-white flex flex-col gap-5">
+<x-app-layout title="Adicionar Documento" class="flex flex-col gap-5">
     <div class="flex flex-col justify-center gap-2 mt-10 ">
         @foreach ($defaultValues as $values)
 
             <a href="{{route($values, ['tcc' => $tcc, 'view'=> $values])}}">
                 <div
-                    class="p-5 bg-gray-700 transition delay-150 duration-400 hover:border-2 hover:border-purple-400 rounded flex gap-5 items-center">
+                    class="p-5 dark:bg-gray-700 bg-white rounded flex gap-5 items-center shadow-md text-black dark:text-white transition-all duration-300 hover:scale[1.05] hover:bg-indigo-50 hover:dark:bg-gray-600">
 
-                    <div style="color: #6875F5"><i class="fa-solid fa-folder-open color-purple"></i></div>
+                    <div><i class="fa-solid fa-folder-open text-indigo-500"></i></div>
                     <div>
                         <h2 class="h5">{{$title[$id]}}</h2>
                         <p>

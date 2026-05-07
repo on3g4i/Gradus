@@ -6,7 +6,7 @@ namespace App\Providers;
 use App\Models\Documento;
 use App\Models\Tcc;
 use App\Models\User;
-use Auth;
+use Illuminate\Routing\UrlGenerator;
 use Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,8 +23,11 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
+    public function boot(UrlGenerator $url): void
     {
+        if (env('APP_ENV') == 'production') {
+            $url->forceScheme('https');
+        }
         Gate::define('see-tcc', function (User $user, Tcc $tcc) {
             if ($user->isAdmin()) {
                 return true;

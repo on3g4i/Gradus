@@ -12,6 +12,8 @@ ENV REAL_IP_HEADER 1
 # Laravel config
 ENV APP_ENV production
 ENV APP_DEBUG false
+ENV APP_LOCALE=pt_BR
+ENV APP_FALLBACK_LOCALE=en
 ENV LOG_CHANNEL stderr
 
 # Allow composer to run as root
